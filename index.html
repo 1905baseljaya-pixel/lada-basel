@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LADA BASEL — Layanan Data Strategis Kabupaten Bangka Selatan</title>
+    <meta name="description" content="Portal resmi LADA BASEL (Layanan Data Strategis Kabupaten Bangka Selatan) oleh BPS Kabupaten Bangka Selatan. Pantau indikator ekonomi, kemiskinan, ketenagakerjaan, dan kependudukan lengkap dengan grafik interaktif dan interpretasi data.">
+    <meta name="author" content="BPS Kabupaten Bangka Selatan">
+    <meta name="theme-color" content="#064E3B">
+
+    <!-- Favicon Inline SVG (Tema Hijau Tua LADA BASEL) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%23064E3B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='34' width='8' height='16' rx='3' fill='%23ffffff'/%3E%3Crect x='28' y='24' width='8' height='26' rx='3' fill='%23A7F3D0'/%3E%3Crect x='42' y='14' width='8' height='36' rx='3' fill='%23FCD34D'/%3E%3C/svg%3E">
+
+    <!-- Open Graph / WhatsApp Share Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="LADA BASEL — BPS Kabupaten Bangka Selatan">
+    <meta property="og:title" content="LADA BASEL — Layanan Data Strategis Kabupaten Bangka Selatan">
+    <meta property="og:description" content="Pantau indikator strategis Kabupaten Bangka Selatan (Bulanan, Triwulanan, Tahunan) lengkap dengan grafik interaktif, konsep standar, dan interpretasi data terkini.">
+
+    <!-- Twitter Card Preview -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LADA BASEL — Layanan Data Strategis Kabupaten Bangka Selatan">
+    <meta name="twitter:description" content="Portal indikator makro ekonomi, kemiskinan, ketenagakerjaan, dan kependudukan Kabupaten Bangka Selatan oleh BPS.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        bps: {
+                            blue: '#0054A6',
+                            dark: '#003B75',
+                            light: '#E6F0FA',
+                            navy: '#0B1F3A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #FFFFFF; }
+            .print-break-inside { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- =====================================================================
+         HERO & HEADER SECTION (Nuansa Hijau Tua Elegan + Aksen Emerald & Amber)
+         ===================================================================== -->
+    <header class="relative bg-gradient-to-br from-[#041C15] via-emerald-950 to-[#064E3B] text-white overflow-hidden">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-8 sm:pb-12">
+            <!-- Baris Atas: Branding & Aksi -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emerald-400/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/40 border border-white/20 shrink-0">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">BPS Kabupaten Bangka Selatan</span>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+                            LADA BASEL <span class="font-medium text-emerald-200 text-xs sm:text-sm hidden sm:inline">• Layanan Data Strategis</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Kontrol Aksi & Status Sinkronisasi -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <div id="syncStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 border border-white/15 backdrop-blur-md text-emerald-100">
+                        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="syncStatusText">Mode Lokal</span>
+                    </div>
+
+                    <button onclick="refreshData()" title="Muat Ulang Data" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition-all cursor-pointer">
+                        <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+
+                    <button id="appsScriptBtn" onclick="openSettingsModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition-all cursor-pointer">
+                        <i data-lucide="sheet" class="w-3.5 h-3.5 text-emerald-300"></i>
+                        <span>Apps Script</span>
+                    </button>
+
+                    <button id="adminActionBtn" onclick="handleAdminButton()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-emerald-950 shadow-lg shadow-emerald-950/30 transition-all cursor-pointer">
+                        <i data-lucide="lock" id="adminBtnIcon" class="w-3.5 h-3.5"></i>
+                        <span id="adminBtnText">Mode Admin</span>
+                    </button>
+
+                    <button id="logoutAdminBtn" onclick="logoutAdmin()" title="Keluar Mode Admin" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-all cursor-pointer">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Hero & Ringkasan Jumlah Indikator per Frekuensi -->
+            <div class="pt-6 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                <div class="lg:col-span-7">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        LADA BASEL — <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-lime-200 to-amber-200">Layanan Data Strategis Kabupaten Bangka Selatan</span>
+                    </h2>
+                    <p class="mt-3 text-sm text-emerald-100/80 max-w-2xl leading-relaxed">
+                        Pemantauan indikator makro ekonomi, kemiskinan, ketenagakerjaan, dan kependudukan lintas periode <strong>Bulanan</strong>, <strong>Triwulanan</strong>, dan <strong>Tahunan</strong> lengkap dengan grafik interaktif dan interpretasi data.
+                    </p>
+                    <div class="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-100">
+                            <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-amber-300"></i>
+                            <span>Pembaruan terakhir: <strong id="heroLastUpdated" class="text-white">Menunggu sinkronisasi</strong></span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Ringkasan Jumlah Indikator -->
+                <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Total</p>
+                        <p id="statTotal" class="text-2xl font-extrabold text-white mt-0.5">0</p>
+                    </div>
+                    <div class="bg-emerald-500/15 backdrop-blur-md border border-emerald-400/25 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Bulanan</p>
+                        <p id="statBulanan" class="text-2xl font-extrabold text-emerald-200 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-amber-500/15 backdrop-blur-md border border-amber-400/25 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Triwulanan</p>
+                        <p id="statTriwulanan" class="text-2xl font-extrabold text-amber-200 mt-0.5">0</p>
+                    </div>
+                    <div class="bg-sky-500/15 backdrop-blur-md border border-sky-400/25 rounded-2xl p-3 text-center">
+                        <p class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Tahunan</p>
+                        <p id="statTahunan" class="text-2xl font-extrabold text-sky-200 mt-0.5">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MODAL 3: LOGIN MODE ADMIN (AMAN: USERNAME, PASSWORD & VERIFIKASI SERVER)
+         ===================================================================== -->
+    <div id="pinModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <button onclick="closeModal('pinModal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="loginModalTitle" class="text-lg font-extrabold text-slate-900">Login Mode Admin</h3>
+            <p id="loginModalSubtitle" class="text-xs text-slate-500 mt-1">Masukkan kredensial admin untuk mengelola indikator dan integrasi Google Sheets.</p>
+            
+            <form onsubmit="handleAdminLogin(event)" class="mt-4 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+                    <input type="text" id="loginUsername" autocomplete="username" placeholder="Masukkan username" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" required>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Masukkan password" class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" required>
+                        <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIcon1')" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 cursor-pointer" title="Tampilkan/Sembunyikan Password">
+                            <i data-lucide="eye" id="eyeIcon1" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></p>
+
+                <button type="submit" id="loginSubmitBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span id="loginSubmitText">Masuk Mode Admin</span>
+                </button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-400">
+                <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0 text-emerald-600"></i>
+                <span id="loginSecurityBadge">Dilindungi enkripsi SHA-256 & proteksi brute-force.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         KONTEN UTAMA: FILTER, INFO PEMBARUAN & GRID INDIKATOR
+         ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-5 pb-16 relative z-10">
+        
+        <!-- Panel Filter & Pencarian -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 mb-6 no-print space-y-4">
+            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                <!-- Input Pencarian -->
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="renderCards()"
+                        placeholder="Cari indikator (Inflasi, Pertumbuhan Ekonomi, TPT, IPM)..." 
+                        class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30 focus:border-bps-blue transition-all"
+                    >
+                </div>
+
+                <!-- Filter Frekuensi Periode (Semua, Bulanan, Triwulanan, Tahunan) -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto no-scrollbar">
+                    <button onclick="selectFrequency('Semua')" id="freqBtn-Semua" class="freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">Semua Periode</button>
+                    <button onclick="selectFrequency('Bulanan')" id="freqBtn-Bulanan" class="freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>Bulanan
+                    </button>
+                    <button onclick="selectFrequency('Triwulanan')" id="freqBtn-Triwulanan" class="freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>Triwulanan
+                    </button>
+                    <button onclick="selectFrequency('Tahunan')" id="freqBtn-Tahunan" class="freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span>Tahunan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Kategori & Banner Admin -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Pill kategori dirender secara dinamis -->
+                </div>
+                <div id="adminBanner" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Mode Admin Aktif — Klik indikator untuk edit/hapus</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bar Info Pembaruan & Akses Layanan Data Resmi -->
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-600 bg-emerald-50/70 border border-emerald-200/70 rounded-xl px-4 py-2.5 no-print">
+            <div class="flex items-center gap-2">
+                <i data-lucide="badge-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                <span>Data strategis bersumber dari <strong>BPS Kabupaten Bangka Selatan</strong> • Diperbarui: <strong id="barLastUpdated" class="text-emerald-900">-</strong></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="https://bangkaselatankab.bps.go.id/id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-emerald-800 hover:text-emerald-600 transition-colors">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>Portal Resmi BPS</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Grid Kartu Indikator -->
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Kartu dirender secara dinamis -->
+        </section>
+
+        <!-- State Kosong -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">Indikator tidak ditemukan</h3>
+            <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian, kategori, atau filter frekuensi periode.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 text-xs font-semibold bg-bps-blue text-white rounded-xl hover:bg-bps-dark transition-colors cursor-pointer">
+                Reset Semua Filter
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER RESMI BPS KABUPATEN BANGKA SELATAN
+         ===================================================================== -->
+    <footer class="bg-white border-t border-slate-200 py-7 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-500">
+            <div class="space-y-1">
+                <p class="text-sm font-extrabold text-slate-800">
+                    LADA BASEL <span class="font-medium text-slate-500">— Layanan Data Strategis Kabupaten Bangka Selatan</span>
+                </p>
+                <p>&copy; <span id="footerYear">2026</span> <strong>BPS Kabupaten Bangka Selatan</strong> • Komplek Perkantoran Pemkab Bangka Selatan, Toboali.</p>
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500">
+                    <span class="inline-flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-700"></i> (0718) 4220039</span>
+                    <span class="inline-flex items-center gap-1"><i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-700"></i> bps1905@bps.go.id</span>
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <a href="https://bangkaselatankab.bps.go.id/id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-bps-blue"></i>
+                    Website BPS
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: DETAIL INDIKATOR (GRAFIK GARIS/BATANG, INTERPRETASI, TABEL)
+         ===================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto animate-modal border border-slate-200">
+            <!-- Header Modal -->
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-5 sm:px-7 py-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="detailCategoryBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Kategori</span>
+                        <span id="detailFreqBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">Frekuensi</span>
+                        <span id="detailPeriodBadge" class="text-xs font-semibold text-slate-500">Periode</span>
+                    </div>
+                    <h3 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Nama Indikator</h3>
+                </div>
+                <button onclick="closeModal('detailModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Isi Modal -->
+            <div class="p-5 sm:p-7 space-y-6">
+                <!-- Ringkasan Angka & Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">Capaian Terbaru</p>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                            <span id="detailValue" class="text-3xl font-extrabold text-slate-900">0</span>
+                            <span id="detailUnit" class="text-sm font-bold text-slate-500">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">Perubahan (vs Periode Sebelumnya)</p>
+                        <div id="detailTrendContainer" class="mt-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500">Arah Tren Ideal</p>
+                        <div id="detailIdealDirection" class="mt-2 flex items-center gap-1.5 text-sm font-bold text-slate-700"></div>
+                    </div>
+                </div>
+
+                <!-- Grafik Interaktif Chart.js dengan Tombol Garis / Batang & Unduh -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+                        <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-bps-blue"></i>
+                            Grafik Perkembangan Historis
+                        </h4>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl">
+                                <button id="btnChartLine" onclick="switchChartType('line')" class="px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">Garis</button>
+                                <button id="btnChartBar" onclick="switchChartType('bar')" class="px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">Batang</button>
+                            </div>
+                            <button onclick="downloadChartPNG()" title="Unduh Grafik sebagai Gambar PNG" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-200 transition-colors cursor-pointer">
+                                <i data-lucide="image-down" class="w-3.5 h-3.5 text-emerald-700"></i>
+                                <span>PNG</span>
+                            </button>
+                            <button onclick="downloadDataCSV()" title="Unduh Tabel Data sebagai File CSV/Excel" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-bps-blue border border-slate-200 hover:border-bps-blue/30 transition-colors cursor-pointer">
+                                <i data-lucide="download" class="w-3.5 h-3.5 text-bps-blue"></i>
+                                <span>CSV</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="detailChartCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Kotak Konsep & Cara Membaca (Interpretasi Standar) -->
+                <div id="detailStandardBox" class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide">Konsep & Cara Membaca (Interpretasi Standar)</h4>
+                    </div>
+                    <p id="detailStandardInterpretation" class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Kotak Sorotan Interpretasi Data + Tombol Salin Ringkasan -->
+                <div class="bg-gradient-to-br from-bps-light/80 to-emerald-50/70 border border-bps-blue/20 rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-bps-blue text-white flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-bps-dark uppercase tracking-wide">Interpretasi Data Terkini</h4>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a id="detailPubLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                BRS / Publikasi
+                            </a>
+                            <button onclick="copyIndicatorSummary()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-bps-blue hover:bg-bps-blue hover:text-white border border-bps-blue/20 shadow-sm transition-all cursor-pointer">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                Salin Ringkasan
+                            </button>
+                        </div>
+                    </div>
+                    <p id="detailInterpretation" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Tabel Data Historis Lengkap -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                            <i data-lucide="table-2" class="w-3.5 h-3.5 text-bps-blue"></i>
+                            Tabel Data Historis
+                        </h4>
+                        <span id="detailSourceBadge" class="text-[11px] font-medium text-slate-500">Sumber: BPS</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50/80 sticky top-0 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-4 font-bold">Periode</th>
+                                    <th class="py-2.5 px-4 font-bold text-right">Nilai</th>
+                                    <th class="py-2.5 px-4 font-bold text-right">Perubahan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailHistoryTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Diisi dinamis oleh JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Admin -->
+                <div id="detailAdminActions" class="hidden pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
+                    <button id="btnDeleteIndicator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        Hapus Indikator
+                    </button>
+                    <button id="btnEditIndicator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-bps-blue text-white hover:bg-bps-dark shadow-sm transition-colors cursor-pointer">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                        Edit Indikator
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: FORM TAMBAH / EDIT INDIKATOR (ADMIN)
+         ===================================================================== -->
+    <div id="formModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto animate-modal border border-slate-200">
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="formModalTitle" class="text-lg font-extrabold text-slate-900">Tambah Indikator Baru</h3>
+                <button onclick="closeModal('formModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="indicatorForm" onsubmit="saveIndicator(event)" class="p-6 space-y-4">
+                <input type="hidden" id="formId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Indikator *</label>
+                        <input type="text" id="formNama" required placeholder="Contoh: Inflasi (y-on-y)" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30 focus:border-bps-blue">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                        <select id="formKategori" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                            <option value="Ekonomi">Ekonomi</option>
+                            <option value="Sosial">Sosial</option>
+                            <option value="Ketenagakerjaan">Ketenagakerjaan</option>
+                            <option value="Kependudukan">Kependudukan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Frekuensi Periode *</label>
+                        <select id="formFrekuensi" onchange="onFrequencyChange()" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30 font-semibold text-bps-blue">
+                            <option value="Bulanan">Bulanan</option>
+                            <option value="Triwulanan">Triwulanan</option>
+                            <option value="Tahunan">Tahunan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Satuan *</label>
+                        <input type="text" id="formSatuan" required placeholder="Contoh: %, Poin, Ribu Jiwa" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Arah Tren Baik</label>
+                        <select id="formArahBaik" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                            <option value="up">Naik Lebih Baik (Hijau saat naik)</option>
+                            <option value="down">Turun Lebih Baik (Hijau saat turun)</option>
+                            <option value="neutral">Netral / Terkendali</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Sumber Data</label>
+                        <input type="text" id="formSumber" placeholder="Contoh: BPS Kabupaten Bangka Selatan" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tautan BRS / Publikasi Resmi (Opsional)</label>
+                        <input type="url" id="formLinkPublikasi" placeholder="https://bangkaselatankab.bps.go.id/..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                        <p class="text-[11px] text-slate-500 mt-1">Jika diisi, tombol <strong>BRS / Publikasi</strong> akan muncul pada detail indikator.</p>
+                    </div>
+                </div>
+
+                <!-- Konsep & Cara Membaca (Interpretasi Standar) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Konsep & Cara Membaca (Interpretasi Standar)</label>
+                    <textarea id="formInterpretasiStandar" rows="2" placeholder="Contoh: Mengukur persentase pengangguran terhadap total angkatan kerja. Semakin rendah nilainya, semakin baik..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30"></textarea>
+                </div>
+
+                <!-- Interpretasi Data -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Interpretasi Data Terkini *</label>
+                    <textarea id="formInterpretasi" rows="3" required placeholder="Tuliskan interpretasi capaian terbaru yang kontekstual untuk Kabupaten Bangka Selatan..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30"></textarea>
+                </div>
+
+                <!-- Data Historis Dinamis -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-800">Data Historis (<span id="freqHintLabel">Tahunan</span>)</h4>
+                            <p class="text-[11px] text-slate-500">Urutkan dari periode paling lama ke paling baru.</p>
+                        </div>
+                        <button type="button" onclick="addNextPeriodRow()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-colors cursor-pointer">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span id="btnAddNextPeriodText">Tambah Tahun Berikutnya</span>
+                        </button>
+                    </div>
+                    <div id="historyRowsContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <!-- Baris data historis dirender secara dinamis -->
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('formModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-bps-blue hover:bg-bps-dark shadow-md transition-all cursor-pointer">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        Simpan Indikator
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: PENGATURAN GOOGLE APPS SCRIPT & CODE.GS
+         ===================================================================== -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto animate-modal border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="sheet" class="w-5 h-5 text-emerald-600"></i>
+                    Integrasi Google Sheets (Apps Script)
+                </h3>
+                <button onclick="closeModal('settingsModal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Web App Google Apps Script</label>
+                    <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30 focus:border-bps-blue">
+                    <p class="text-[11px] text-slate-500 mt-1.5">
+                        Untuk deployment GitHub/Vercel agar langsung terhubung bagi semua pengunjung, tempelkan URL ini pada konstanta <code class="bg-slate-100 px-1 rounded">DEFAULT_APPS_SCRIPT_URL</code> di bagian atas skrip.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveAppsScriptSettings()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-bps-blue hover:bg-bps-dark text-white transition-colors cursor-pointer">
+                        Simpan & Sinkronkan
+                    </button>
+                    <button onclick="testAppsScriptConnection()" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
+                        Tes Koneksi
+                    </button>
+                    <button onclick="refreshData(); closeModal('settingsModal');" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
+                        Muat Ulang dari Sheets
+                    </button>
+                </div>
+
+                <!-- Utilitas -->
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2.5">
+                    <button onclick="confirmResetDefault()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Reset ke 8 Data Awal
+                    </button>
+                    <button onclick="confirmResetLocalAuth()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        Ganti Password Lokal
+                    </button>
+                </div>
+
+                <!-- Panduan & Template Code.gs -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-800">Template Google Apps Script (Code.gs)</h4>
+                        <button onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
+                            <i data-lucide="copy" class="w-3 h-3"></i>
+                            Salin Kode Code.gs
+                        </button>
+                    </div>
+                    <ol class="text-[11px] text-slate-600 list-decimal list-inside space-y-1">
+                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong>.</li>
+                        <li>Klik <strong>Ekstensi &rarr; Apps Script</strong>, lalu tempel kode di bawah ini.</li>
+                        <li><strong>Wajib:</strong> Buka <strong>Setelan Proyek &rarr; Properti Skrip</strong> lalu tambahkan <code class="bg-slate-200 px-1 rounded">ADMIN_USER</code> dan <code class="bg-slate-200 px-1 rounded">ADMIN_PASS</code> (tanpa password hardcoded di kode).</li>
+                        <li>Klik <strong>Deploy &rarr; New Deployment &rarr; Web App</strong>, set <em>Who has access</em> ke <strong>Anyone</strong>, lalu salin URL-nya ke kolom di atas.</li>
+                    </ol>
+                    <pre id="appsScriptTemplate" class="text-[10px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto leading-relaxed">function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length &lt;= 1) {
+    return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+  }
+  const headers = rows[0];
+  const result = rows.slice(1).map(r =&gt; {
+    let obj = {};
+    headers.forEach((h, i) =&gt; obj[h] = r[i]);
+    try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (e) { obj.data = []; }
+    delete obj.dataJson;
+    return obj;
+  });
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents || '{}');
+  const props = PropertiesService.getScriptProperties();
+  const cache = CacheService.getScriptCache();
+
+  // 1. Verifikasi Login Admin di Server (Wajib set ADMIN_USER &amp; ADMIN_PASS di Properti Skrip)
+  if (payload.action === 'login') {
+    const validUser = props.getProperty('ADMIN_USER');
+    const validPass = props.getProperty('ADMIN_PASS');
+    if (!validUser || !validPass) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (payload.username === validUser &amp;&amp; payload.password === validPass) {
+      const token = Utilities.getUuid();
+      cache.put('token_' + token, 'valid', 1800); // Berlaku 30 menit
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', token: token }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Username atau password salah' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 2. Validasi Token sebelum menulis ke Google Sheets
+  if (!payload.token || cache.get('token_' + payload.token) !== 'valid') {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Perpanjang masa aktif token 30 menit
+  cache.put('token_' + payload.token, 'valid', 1800);
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+  const items = payload.data || [];
+  const headers = ['id', 'nama', 'kategori', 'frekuensi', 'satuan', 'arahBaik', 'sumber', 'linkPublikasi', 'interpretasiStandar', 'interpretasi', 'dataJson'];
+  sheet.clear();
+  sheet.appendRow(headers);
+  items.forEach(item =&gt; {
+    sheet.appendRow([
+      item.id, item.nama, item.kategori, item.frekuensi, item.satuan,
+      item.arahBaik, item.sumber, item.linkPublikasi || '', item.interpretasiStandar || '', item.interpretasi, JSON.stringify(item.data || [])
+    ]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: 'success', count: items.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 5: KONFIRMASI KUSTOM (Pengganti confirm())
+         ===================================================================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal border border-slate-200">
+            <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900">Konfirmasi</h3>
+            <p id="confirmMessage" class="text-sm text-slate-600 mt-2">Apakah Anda yakin?</p>
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer">Batal</button>
+                <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        // Tempelkan URL Web App Google Apps Script Anda di sini sebelum deploy ke GitHub / Vercel:
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVLMLg-OKx6RPyNw2OGpb5DT5mDN3SgI90st0rkamBXKdSlYvyo8WvjjUhwHZ-qQIM/exec";
+
+        const STORAGE_KEY_DATA = "lada_basel_v1_data";
+        const STORAGE_KEY_URL = "lada_basel_v1_url";
+        const STORAGE_KEY_UPDATED = "lada_basel_v1_last_updated";
+        const STORAGE_KEY_LOCAL_AUTH = "lada_basel_v1_local_auth_hash";
+        const STORAGE_KEY_LOCKOUT = "lada_basel_v1_login_lockout";
+        const SESSION_KEY_ADMIN = "lada_basel_v1_admin_session";
+        const SESSION_DURATION_MS = 30 * 60 * 1000; // Sesi otomatis berakhir setelah 30 menit
+
+        const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        const QUARTERS = ["TW I", "TW II", "TW III", "TW IV"];
+        const CATEGORIES = ["Semua", "Ekonomi", "Sosial", "Ketenagakerjaan", "Kependudukan"];
+
+        /* ===================================================================
+           8 INDIKATOR STRATEGIS AWAL (BULANAN, TRIWULANAN, TAHUNAN)
+           =================================================================== */
+        const INITIAL_INDICATORS = [
+            {
+                id: "ind-inflasi",
+                nama: "Inflasi (y-on-y)",
+                kategori: "Ekonomi",
+                frekuensi: "Bulanan",
+                satuan: "%",
+                arahBaik: "neutral",
+                sumber: "BPS Kab. Bangka Selatan (Proxy IHK & Pemantauan Harga)",
+                interpretasiStandar: "Mengukur persentase perubahan indeks harga barang dan jasa yang dikonsumsi rumah tangga dibanding bulan yang sama tahun sebelumnya (y-on-y). Inflasi yang rendah dan stabil (sasaran nasional 2,5% ± 1%) menandakan daya beli masyarakat terjaga.",
+                interpretasi: "Inflasi tahunan (y-on-y) hingga November 2026 berada pada level 1,92%, tetap terkendali dalam rentang sasaran nasional (2,5% ± 1%). Stabilitas pasokan pangan pokok dan kelancaran distribusi antarpulau menjaga daya beli masyarakat Kabupaten Bangka Selatan.",
+                data: [
+                    { periode: "Jan 2026", nilai: 2.15 },
+                    { periode: "Feb 2026", nilai: 2.08 },
+                    { periode: "Mar 2026", nilai: 2.34 },
+                    { periode: "Apr 2026", nilai: 2.21 },
+                    { periode: "Mei 2026", nilai: 2.05 },
+                    { periode: "Jun 2026", nilai: 1.98 },
+                    { periode: "Jul 2026", nilai: 1.89 },
+                    { periode: "Agu 2026", nilai: 1.84 },
+                    { periode: "Sep 2026", nilai: 1.90 },
+                    { periode: "Okt 2026", nilai: 1.88 },
+                    { periode: "Nov 2026", nilai: 1.92 }
+                ]
+            },
+            {
+                id: "ind-ekonomi",
+                nama: "Pertumbuhan Ekonomi (y-on-y)",
+                kategori: "Ekonomi",
+                frekuensi: "Triwulanan",
+                satuan: "%",
+                arahBaik: "up",
+                sumber: "BPS Kabupaten Bangka Selatan (PDRB ADHK)",
+                interpretasiStandar: "Mengukur laju perubahan nilai tambah barang dan jasa (PDRB Atas Dasar Harga Konstan) dibanding triwulan yang sama tahun sebelumnya. Nilai positif menandakan ekonomi mengalami ekspansi, sedangkan nilai negatif menandakan kontraksi.",
+                interpretasi: "Ekonomi Kabupaten Bangka Selatan pada Triwulan III 2026 tumbuh positif sebesar 3,42% (y-on-y), melanjutkan tren pemulihan dari triwulan sebelumnya. Sektor pertanian, perikanan, dan perdagangan menjadi motor penggerak utama di tengah diversifikasi ekonomi daerah.",
+                data: [
+                    { periode: "TW I 2025", nilai: 1.45 },
+                    { periode: "TW II 2025", nilai: 1.82 },
+                    { periode: "TW III 2025", nilai: 2.15 },
+                    { periode: "TW IV 2025", nilai: 2.48 },
+                    { periode: "TW I 2026", nilai: 2.85 },
+                    { periode: "TW II 2026", nilai: 3.18 },
+                    { periode: "TW III 2026", nilai: 3.42 }
+                ]
+            },
+            {
+                id: "ind-miskin",
+                nama: "Persentase Penduduk Miskin",
+                kategori: "Sosial",
+                frekuensi: "Tahunan",
+                satuan: "%",
+                arahBaik: "down",
+                sumber: "BPS Kabupaten Bangka Selatan (Susenas)",
+                interpretasiStandar: "Persentase penduduk yang memiliki rata-rata pengeluaran per kapita per bulan di bawah Garis Kemiskinan. Semakin rendah persentasenya, semakin kecil proporsi penduduk miskin di suatu wilayah.",
+                interpretasi: "Persentase penduduk miskin terus menurun konsisten hingga mencapai 4,15% pada tahun 2026. Penurunan ini mencerminkan efektivitas program perlindungan sosial, penguatan UMKM lokal, dan peningkatan produktivitas sektor pertanian pedesaan.",
+                data: [
+                    { periode: "2021", nilai: 4.86 },
+                    { periode: "2022", nilai: 4.68 },
+                    { periode: "2023", nilai: 4.62 },
+                    { periode: "2024", nilai: 4.55 },
+                    { periode: "2025", nilai: 4.27 },
+                    { periode: "2026", nilai: 4.15 }
+                ]
+            },
+            {
+                id: "ind-tpt",
+                nama: "Tingkat Pengangguran Terbuka (TPT)",
+                kategori: "Ketenagakerjaan",
+                frekuensi: "Tahunan",
+                satuan: "%",
+                arahBaik: "down",
+                sumber: "BPS Kabupaten Bangka Selatan (Sakernas)",
+                interpretasiStandar: "Persentase jumlah pengangguran terhadap total angkatan kerja (bukan terhadap total penduduk). Misalnya, TPT 4,37% berarti dari setiap 100 orang angkatan kerja, terdapat sekitar 4 hingga 5 orang yang belum bekerja dan sedang mencari pekerjaan.",
+                interpretasi: "TPT Kabupaten Bangka Selatan berhasil ditekan menjadi 4,37% pada tahun 2026. Tren penurunan selama enam tahun terakhir menunjukkan daya serap tenaga kerja yang semakin baik di sektor jasa, perdagangan, dan kewirausahaan masyarakat.",
+                data: [
+                    { periode: "2021", nilai: 5.54 },
+                    { periode: "2022", nilai: 5.29 },
+                    { periode: "2023", nilai: 5.09 },
+                    { periode: "2024", nilai: 4.84 },
+                    { periode: "2025", nilai: 4.48 },
+                    { periode: "2026", nilai: 4.37 }
+                ]
+            },
+            {
+                id: "ind-gini",
+                nama: "Gini Ratio",
+                kategori: "Sosial",
+                frekuensi: "Tahunan",
+                satuan: "Indeks",
+                arahBaik: "down",
+                sumber: "BPS Kabupaten Bangka Selatan (Susenas)",
+                interpretasiStandar: "Mengukur derajat ketimpangan pengeluaran penduduk pada rentang 0 (pemerataan sempurna) hingga 1 (ketimpangan sempurna). Acuan kategori: < 0,300 ketimpangan rendah, 0,300–0,500 ketimpangan sedang, dan > 0,500 ketimpangan tinggi.",
+                interpretasi: "Gini Ratio sebesar 0,214 indeks menunjukkan tingkat ketimpangan pengeluaran penduduk yang sangat rendah (kategori pemerataan baik, jauh di bawah ambang 0,300). Hasil pembangunan di Bangka Selatan terdistribusi relatif merata antarlapisan masyarakat.",
+                data: [
+                    { periode: "2021", nilai: 0.245 },
+                    { periode: "2022", nilai: 0.241 },
+                    { periode: "2023", nilai: 0.224 },
+                    { periode: "2024", nilai: 0.255 },
+                    { periode: "2025", nilai: 0.218 },
+                    { periode: "2026", nilai: 0.214 }
+                ]
+            },
+            {
+                id: "ind-tpak",
+                nama: "Tingkat Partisipasi Angkatan Kerja (TPAK)",
+                kategori: "Ketenagakerjaan",
+                frekuensi: "Tahunan",
+                satuan: "%",
+                arahBaik: "up",
+                sumber: "BPS Kabupaten Bangka Selatan (Sakernas)",
+                interpretasiStandar: "Persentase jumlah angkatan kerja (bekerja dan menganggur) terhadap total penduduk usia kerja (15 tahun ke atas). Semakin tinggi TPAK, semakin besar proporsi penduduk usia kerja yang aktif secara ekonomi.",
+                interpretasi: "TPAK mencapai 70,62% pada tahun 2026, menandakan lebih dari tujuh dari sepuluh penduduk usia kerja aktif secara ekonomi. Kenaikan ini mencerminkan meningkatnya partisipasi tenaga kerja produktif dan optimisme pasar kerja daerah.",
+                data: [
+                    { periode: "2021", nilai: 67.40 },
+                    { periode: "2022", nilai: 68.15 },
+                    { periode: "2023", nilai: 68.60 },
+                    { periode: "2024", nilai: 69.03 },
+                    { periode: "2025", nilai: 70.15 },
+                    { periode: "2026", nilai: 70.62 }
+                ]
+            },
+            {
+                id: "ind-penduduk",
+                nama: "Jumlah Penduduk",
+                kategori: "Kependudukan",
+                frekuensi: "Tahunan",
+                satuan: "Jiwa",
+                arahBaik: "neutral",
+                sumber: "BPS Kabupaten Bangka Selatan (Proyeksi Penduduk)",
+                interpretasiStandar: "Total proyeksi penduduk yang bertempat tinggal di wilayah Kabupaten Bangka Selatan pada pertengahan tahun. Menjadi data dasar penting bagi perencanaan layanan publik, infrastruktur, dan alokasi pembangunan daerah.",
+                interpretasi: "Jumlah penduduk Kabupaten Bangka Selatan pada tahun 2026 diproyeksikan mencapai 216.320 jiwa dengan pertumbuhan moderat. Dominasi penduduk usia produktif menjadi modal penting bonus demografi bagi pembangunan daerah.",
+                data: [
+                    { periode: "2021", nilai: 202450 },
+                    { periode: "2022", nilai: 205310 },
+                    { periode: "2023", nilai: 208190 },
+                    { periode: "2024", nilai: 211070 },
+                    { periode: "2025", nilai: 213680 },
+                    { periode: "2026", nilai: 216320 }
+                ]
+            },
+            {
+                id: "ind-ipm",
+                nama: "Indeks Pembangunan Manusia (IPM)",
+                kategori: "Sosial",
+                frekuensi: "Tahunan",
+                satuan: "Poin",
+                arahBaik: "up",
+                sumber: "BPS Kabupaten Bangka Selatan",
+                interpretasiStandar: "Indeks komposit yang mengukur kualitas hidup manusia dari tiga dimensi: umur panjang & hidup sehat, pengetahuan, dan standar hidup layak. Kategori IPM: < 60 (Rendah), 60–69,99 (Sedang), 70–79,99 (Tinggi), dan ≥ 80 (Sangat Tinggi).",
+                interpretasi: "IPM Kabupaten Bangka Selatan meningkat menjadi 72,05 poin pada tahun 2026 dan semakin kokoh di kategori 'Tinggi' (≥ 70). Kenaikan ini mencerminkan perbaikan kualitas kesehatan, akses pendidikan, serta standar hidup layak masyarakat.",
+                data: [
+                    { periode: "2021", nilai: 68.52 },
+                    { periode: "2022", nilai: 69.28 },
+                    { periode: "2023", nilai: 70.05 },
+                    { periode: "2024", nilai: 70.74 },
+                    { periode: "2025", nilai: 71.42 },
+                    { periode: "2026", nilai: 72.05 }
+                ]
+            }
+        ];
+
+        /* ===================================================================
+           STATE APLIKASI
+           =================================================================== */
+        let indicators = [];
+        let activeCategory = "Semua";
+        let activeFrequency = "Semua";
+        let isAdminMode = false;
+        let adminSessionToken = null;
+        let currentDetailItem = null;
+        let currentChartType = "line";
+        let detailChartInstance = null;
+
+        /* ===================================================================
+           INISIALISASI
+           =================================================================== */
+        window.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("footerYear").textContent = new Date().getFullYear();
+            restoreAdminSession();
+            loadLocalData();
+            updateLastUpdatedDisplay();
+            updateFrequencyButtons();
+            renderCategoryPills();
+            renderCards();
+            updateAdminUI();
+            lucide.createIcons();
+
+            const url = getAppsScriptUrl();
+            if (url) {
+                await fetchFromAppsScript(url, true);
+            } else {
+                updateSyncBadge("local", "Mode Lokal");
+            }
+        });
+
+        /* ===================================================================
+           UTILITAS TANGGAL PEMBARUAN, VALIDASI URL & NAMA FILE
+           =================================================================== */
+        function setLastUpdatedNow() {
+            localStorage.setItem(STORAGE_KEY_UPDATED, new Date().toISOString());
+            updateLastUpdatedDisplay();
+        }
+
+        function updateLastUpdatedDisplay() {
+            const raw = localStorage.getItem(STORAGE_KEY_UPDATED);
+            const dateObj = raw ? new Date(raw) : null;
+            const formatted = (dateObj && !isNaN(dateObj.getTime()))
+                ? dateObj.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+                : new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+            const heroEl = document.getElementById("heroLastUpdated");
+            const barEl = document.getElementById("barLastUpdated");
+            if (heroEl) heroEl.textContent = formatted;
+            if (barEl) barEl.textContent = formatted;
+        }
+
+        function sanitizeHttpUrl(url) {
+            if (!url || typeof url !== "string") return "";
+            const trimmed = url.trim();
+            return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+        }
+
+        function slugifyFilename(text) {
+            return String(text || "indikator")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "")
+                .slice(0, 60) || "indikator";
+        }
+
+        /* ===================================================================
+           MANAJEMEN DATA & SINKRONISASI APPS SCRIPT
+           =================================================================== */
+        function getAppsScriptUrl() {
+            const saved = localStorage.getItem(STORAGE_KEY_URL);
+            return (saved && saved.trim() !== "") ? saved.trim() : DEFAULT_APPS_SCRIPT_URL.trim();
+        }
+
+        function loadLocalData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_DATA);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        // Lengkapi interpretasiStandar & linkPublikasi otomatis jika data lama belum memilikinya
+                        const defaultMap = new Map(INITIAL_INDICATORS.map(i => [i.id, i.interpretasiStandar]));
+                        indicators = parsed.map(item => ({
+                            ...item,
+                            interpretasiStandar: item.interpretasiStandar || defaultMap.get(item.id) || "",
+                            linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
+                        }));
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Gagal memuat localStorage:", e);
+            }
+            indicators = JSON.parse(JSON.stringify(INITIAL_INDICATORS)).map(item => ({
+                ...item,
+                linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
+            }));
+            saveLocalData();
+        }
+
+        function saveLocalData() {
+            try {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(indicators));
+            } catch (e) {
+                console.error("Gagal menyimpan localStorage:", e);
+            }
+        }
+
+        function updateSyncBadge(status, text) {
+            const dot = document.getElementById("syncStatusDot");
+            const label = document.getElementById("syncStatusText");
+            label.textContent = text;
+            dot.className = "w-2 h-2 rounded-full ";
+            if (status === "live") dot.className += "bg-emerald-400 animate-pulse";
+            else if (status === "loading") dot.className += "bg-sky-400 animate-ping";
+            else if (status === "error") dot.className += "bg-rose-400";
+            else dot.className += "bg-amber-400";
+        }
+
+        async function fetchFromAppsScript(url, silent = false) {
+            const refreshIcon = document.getElementById("refreshIcon");
+            refreshIcon.classList.add("animate-spin");
+            updateSyncBadge("loading", "Menyinkronkan...");
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    indicators = data;
+                    saveLocalData();
+                    setLastUpdatedNow();
+                    renderCards();
+                    updateSyncBadge("live", "Live Google Sheets");
+                    if (!silent) showToast("Data berhasil disinkronkan dari Google Sheets.", "success");
+                } else {
+                    updateSyncBadge("live", "Sheets Terhubung (Kosong)");
+                    if (!silent) showToast("Sheet masih kosong, menampilkan data lokal.", "info");
+                }
+            } catch (err) {
+                console.error(err);
+                updateSyncBadge("error", "Gagal Sinkron (Lokal)");
+                if (!silent) showToast("Gagal mengambil data dari Apps Script.", "error");
+            } finally {
+                refreshIcon.classList.remove("animate-spin");
+            }
+        }
+
+        async function pushToAppsScript(url) {
+            updateSyncBadge("loading", "Menyimpan ke Sheets...");
+            try {
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "syncAll",
+                        token: adminSessionToken || "",
+                        data: indicators
+                    })
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const result = await res.json();
+                if (result.status === "unauthorized") {
+                    logoutAdmin(true);
+                    updateSyncBadge("error", "Sesi Berakhir");
+                    showToast("Sesi admin kedaluwarsa. Silakan login ulang untuk menyimpan ke Sheets.", "error");
+                    return;
+                }
+                updateSyncBadge("live", "Live Google Sheets");
+                showToast("Perubahan berhasil disimpan ke Google Sheets!", "success");
+            } catch (err) {
+                console.error(err);
+                updateSyncBadge("error", "Simpan Lokal (Gagal Sync)");
+                showToast("Tersimpan lokal, namun gagal sinkron ke Google Sheets.", "error");
+            }
+        }
+
+        async function refreshData() {
+            const url = getAppsScriptUrl();
+            if (url) await fetchFromAppsScript(url, false);
+            else {
+                loadLocalData();
+                renderCards();
+                showToast("Data lokal dimuat ulang.", "info");
+            }
+        }
+
+        function getDecimalsByUnit(num, satuan) {
+            if (satuan === "Jiwa") return 0;
+            if ((satuan === "Indeks" || satuan === "Poin") && Math.abs(num) < 1) return 3;
+            return 2;
+        }
+
+        function formatNumberID(num, satuan) {
+            if (isNaN(num)) return "-";
+            const decimals = getDecimalsByUnit(num, satuan);
+            return Number(num).toLocaleString("id-ID", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function computeLatestAndDelta(item) {
+            const arr = Array.isArray(item.data) ? item.data : [];
+            if (arr.length === 0) {
+                return { latestVal: 0, latestPeriod: "-", delta: null, deltaFormatted: "Stabil" };
+            }
+            const last = arr[arr.length - 1];
+            const prev = arr.length >= 2 ? arr[arr.length - 2] : null;
+            const latestVal = parseFloat(last.nilai);
+            let delta = null;
+            let deltaFormatted = "Periode awal";
+
+            if (prev !== null && !isNaN(parseFloat(prev.nilai))) {
+                delta = latestVal - parseFloat(prev.nilai);
+                const sign = delta > 0 ? "+" : "";
+                const decimals = getDecimalsByUnit(latestVal, item.satuan);
+                deltaFormatted = `${sign}${delta.toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+            }
+            return { latestVal, latestPeriod: last.periode, delta, deltaFormatted };
+        }
+
+        function getFreqBadgeStyle(freq) {
+            if (freq === "Bulanan") return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+            if (freq === "Triwulanan") return "bg-amber-50 text-amber-700 border border-amber-200";
+            return "bg-blue-50 text-blue-700 border border-blue-200";
+        }
+
+        function getDeltaBadgeStyle(delta, arahBaik) {
+            if (delta === null || delta === 0) {
+                return { cls: "bg-slate-100 text-slate-600", icon: "minus", color: "#64748B" };
+            }
+            const isUp = delta > 0;
+            if (arahBaik === "neutral") {
+                return { cls: "bg-sky-50 text-sky-700 border border-sky-200/70", icon: isUp ? "trending-up" : "trending-down", color: "#0EA5E9" };
+            }
+            const isGood = (arahBaik === "up" && isUp) || (arahBaik === "down" && !isUp);
+            if (isGood) {
+                return { cls: "bg-emerald-50 text-emerald-700 border border-emerald-200/70", icon: isUp ? "arrow-up-right" : "arrow-down-right", color: "#10B981" };
+            }
+            return { cls: "bg-rose-50 text-rose-700 border border-rose-200/70", icon: isUp ? "arrow-up-right" : "arrow-down-right", color: "#F43F5E" };
+        }
+
+        function generateSparklineSVG(dataArr, strokeColor) {
+            if (!Array.isArray(dataArr) || dataArr.length < 2) {
+                return `<svg viewBox="0 0 100 26" class="w-full h-7"><line x1="0" y1="13" x2="100" y2="13" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
+            }
+            const vals = dataArr.map(d => parseFloat(d.nilai)).filter(v => !isNaN(v));
+            const min = Math.min(...vals);
+            const max = Math.max(...vals);
+            const range = max - min || 1;
+            const w = 100, h = 26, pad = 3;
+
+            const pts = vals.map((v, i) => {
+                const x = (i / (vals.length - 1)) * w;
+                const y = h - pad - ((v - min) / range) * (h - pad * 2);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(" ");
+
+            const lastPt = pts.split(" ").pop().split(",");
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-7 overflow-visible">
+                    <polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+                    <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${strokeColor}" />
+                </svg>
+            `;
+        }
+
+        /* ===================================================================
+           FILTER & RENDER KARTU
+           =================================================================== */
+        function selectFrequency(freq) {
+            activeFrequency = freq;
+            updateFrequencyButtons();
+            renderCards();
+        }
+
+        function updateFrequencyButtons() {
+            ["Semua", "Bulanan", "Triwulanan", "Tahunan"].forEach(f => {
+                const btn = document.getElementById(`freqBtn-${f}`);
+                if (activeFrequency === f) {
+                    btn.className = "freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer flex items-center gap-1.5";
+                } else {
+                    btn.className = "freq-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all cursor-pointer flex items-center gap-1.5";
+                }
+            });
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById("categoryPills");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
+                const cls = isActive
+                    ? "bg-bps-blue text-white border-bps-blue shadow-sm"
+                    : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200";
+                return `<button onclick="selectCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${cls}">${cat}</button>`;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryPills();
+            renderCards();
+        }
+
+        function resetFilters() {
+            document.getElementById("searchInput").value = "";
+            activeCategory = "Semua";
+            activeFrequency = "Semua";
+            updateFrequencyButtons();
+            renderCategoryPills();
+            renderCards();
+        }
+
+        function renderCards() {
+            // Update Ringkasan Header
+            document.getElementById("statTotal").textContent = indicators.length;
+            document.getElementById("statBulanan").textContent = indicators.filter(i => i.frekuensi === "Bulanan").length;
+            document.getElementById("statTriwulanan").textContent = indicators.filter(i => i.frekuensi === "Triwulanan").length;
+            document.getElementById("statTahunan").textContent = indicators.filter(i => i.frekuensi === "Tahunan").length;
+
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const filtered = indicators.filter(item => {
+                const matchCat = activeCategory === "Semua" || item.kategori === activeCategory;
+                const matchFreq = activeFrequency === "Semua" || item.frekuensi === activeFrequency;
+                const matchQuery = !query ||
+                    item.nama.toLowerCase().includes(query) ||
+                    item.kategori.toLowerCase().includes(query) ||
+                    item.frekuensi.toLowerCase().includes(query) ||
+                    (item.interpretasi && item.interpretasi.toLowerCase().includes(query));
+                return matchCat && matchFreq && matchQuery;
+            });
+
+            const grid = document.getElementById("cardsGrid");
+            const emptyState = document.getElementById("emptyState");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const { latestVal, latestPeriod, delta, deltaFormatted } = computeLatestAndDelta(item);
+                const freqCls = getFreqBadgeStyle(item.frekuensi);
+                const deltaStyle = getDeltaBadgeStyle(delta, item.arahBaik);
+                const sparkline = generateSparklineSVG(item.data, deltaStyle.color);
+
+                return `
+                    <article onclick="openDetailModal('${item.id}')" class="print-break-inside group bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-xl hover:shadow-bps-blue/5 hover:border-bps-blue/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <!-- Badge Kategori & Frekuensi -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate max-w-[130px]">
+                                    ${item.kategori}
+                                </span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${freqCls}">
+                                    ${item.frekuensi}
+                                </span>
+                            </div>
+
+                            <!-- Nama Indikator -->
+                            <h3 class="text-sm font-bold text-slate-800 group-hover:text-bps-blue transition-colors leading-snug min-h-[2.5rem]">
+                                ${item.nama}
+                            </h3>
+
+                            <!-- Nilai Terbaru & Periode -->
+                            <div class="mt-2 flex items-baseline justify-between gap-2">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="text-3xl font-extrabold tracking-tight text-slate-900">${formatNumberID(latestVal, item.satuan)}</span>
+                                    <span class="text-xs font-bold text-slate-500">${item.satuan}</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-500 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-100 shrink-0">
+                                    ${latestPeriod}
+                                </span>
+                            </div>
+
+                            <!-- Delta & Sparkline -->
+                            <div class="mt-3 flex items-center justify-between gap-3">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${deltaStyle.cls}">
+                                    <i data-lucide="${deltaStyle.icon}" class="w-3 h-3"></i>
+                                    ${deltaFormatted}
+                                </span>
+                                <div class="w-24 shrink-0">
+                                    ${sparkline}
+                                </div>
+                            </div>
+
+                            <!-- Cuplikan Interpretasi -->
+                            <p class="mt-3.5 text-xs text-slate-500 leading-relaxed line-clamp-2">
+                                ${item.interpretasi}
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-bps-blue group-hover:text-bps-dark">
+                            <span>Detail & Grafik</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        /* ===================================================================
+           MODAL DETAIL: GRAFIK GARIS/BATANG, TABEL HISTORIS, SALIN RINGKASAN
+           =================================================================== */
+        function openDetailModal(id) {
+            const item = indicators.find(i => i.id === id);
+            if (!item) return;
+            currentDetailItem = item;
+            currentChartType = "line";
+
+            const { latestVal, latestPeriod, delta, deltaFormatted } = computeLatestAndDelta(item);
+            const deltaStyle = getDeltaBadgeStyle(delta, item.arahBaik);
+
+            document.getElementById("detailCategoryBadge").textContent = item.kategori;
+            const freqBadge = document.getElementById("detailFreqBadge");
+            freqBadge.textContent = item.frekuensi;
+            freqBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getFreqBadgeStyle(item.frekuensi)}`;
+            document.getElementById("detailPeriodBadge").textContent = "Periode Terbaru: " + latestPeriod;
+            document.getElementById("detailTitle").textContent = item.nama;
+
+            document.getElementById("detailValue").textContent = formatNumberID(latestVal, item.satuan);
+            document.getElementById("detailUnit").textContent = item.satuan;
+            document.getElementById("detailSourceBadge").textContent = "Sumber: " + (item.sumber || "BPS Kab. Bangka Selatan");
+
+            const stdBox = document.getElementById("detailStandardBox");
+            if (item.interpretasiStandar && item.interpretasiStandar.trim() !== "") {
+                document.getElementById("detailStandardInterpretation").textContent = item.interpretasiStandar;
+                stdBox.classList.remove("hidden");
+            } else {
+                stdBox.classList.add("hidden");
+            }
+
+            document.getElementById("detailInterpretation").textContent = item.interpretasi || "-";
+
+            // Tampilkan tombol BRS / Publikasi hanya jika URL http/https valid
+            const pubLinkBtn = document.getElementById("detailPubLinkBtn");
+            const safePubUrl = sanitizeHttpUrl(item.linkPublikasi);
+            if (safePubUrl) {
+                pubLinkBtn.href = safePubUrl;
+                pubLinkBtn.classList.remove("hidden");
+            } else {
+                pubLinkBtn.removeAttribute("href");
+                pubLinkBtn.classList.add("hidden");
+            }
+
+            document.getElementById("detailTrendContainer").innerHTML = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${deltaStyle.cls}">
+                    <i data-lucide="${deltaStyle.icon}" class="w-3.5 h-3.5"></i>
+                    ${deltaFormatted} ${item.satuan === "%" ? "poin" : item.satuan}
+                </span>
+            `;
+
+            const idealMap = {
+                up: { text: "Naik Lebih Baik", icon: "arrow-up-circle", color: "text-emerald-600" },
+                down: { text: "Turun Lebih Baik", icon: "arrow-down-circle", color: "text-emerald-600" },
+                neutral: { text: "Netral / Terkendali", icon: "minus-circle", color: "text-sky-600" }
+            };
+            const ideal = idealMap[item.arahBaik] || idealMap.neutral;
+            document.getElementById("detailIdealDirection").innerHTML = `
+                <i data-lucide="${ideal.icon}" class="w-4 h-4 ${ideal.color}"></i>
+                <span>${ideal.text}</span>
+            `;
+
+            // Render Tabel Historis (Urutan terbaru di atas)
+            const tbody = document.getElementById("detailHistoryTableBody");
+            const arr = item.data || [];
+            const rowsHtml = [...arr].reverse().map((row, revIdx) => {
+                const origIdx = arr.length - 1 - revIdx;
+                const prevRow = origIdx > 0 ? arr[origIdx - 1] : null;
+                let diffText = "-";
+                let diffCls = "text-slate-400";
+                if (prevRow) {
+                    const d = parseFloat(row.nilai) - parseFloat(prevRow.nilai);
+                    const sign = d > 0 ? "+" : "";
+                    const dec = getDecimalsByUnit(row.nilai, item.satuan);
+                    diffText = `${sign}${d.toLocaleString("id-ID", { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+                    const st = getDeltaBadgeStyle(d, item.arahBaik);
+                    diffCls = st.cls.includes("emerald") ? "text-emerald-600 font-bold" : (st.cls.includes("rose") ? "text-rose-600 font-bold" : "text-sky-600 font-semibold");
+                }
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-4 font-semibold text-slate-800">${row.periode}</td>
+                        <td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatNumberID(row.nilai, item.satuan)} <span class="text-[11px] font-normal text-slate-400">${item.satuan}</span></td>
+                        <td class="py-2.5 px-4 text-right ${diffCls}">${diffText}</td>
+                    </tr>
+                `;
+            }).join("");
+            tbody.innerHTML = rowsHtml || `<tr><td colspan="3" class="py-4 text-center text-slate-400">Belum ada data historis.</td></tr>`;
+
+            // Tombol Admin
+            const adminActions = document.getElementById("detailAdminActions");
+            if (isAdminMode) {
+                adminActions.classList.remove("hidden");
+                document.getElementById("btnEditIndicator").onclick = () => {
+                    closeModal("detailModal");
+                    openFormModal(item.id);
+                };
+                document.getElementById("btnDeleteIndicator").onclick = () => confirmDeleteIndicator(item.id, item.nama);
+            } else {
+                adminActions.classList.add("hidden");
+            }
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            updateChartTypeButtons();
+            renderDetailChart();
+            lucide.createIcons();
+        }
+
+        function switchChartType(type) {
+            currentChartType = type;
+            updateChartTypeButtons();
+            renderDetailChart();
+        }
+
+        function updateChartTypeButtons() {
+            const btnLine = document.getElementById("btnChartLine");
+            const btnBar = document.getElementById("btnChartBar");
+            const active = "px-3 py-1 rounded-lg text-xs font-bold bg-white text-bps-blue shadow-sm transition-all cursor-pointer";
+            const inactive = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all cursor-pointer";
+            btnLine.className = currentChartType === "line" ? active : inactive;
+            btnBar.className = currentChartType === "bar" ? active : inactive;
+        }
+
+        function renderDetailChart() {
+            if (!currentDetailItem) return;
+            const ctx = document.getElementById("detailChartCanvas").getContext("2d");
+            if (detailChartInstance) detailChartInstance.destroy();
+
+            const arr = currentDetailItem.data || [];
+            const labels = arr.map(d => d.periode);
+            const values = arr.map(d => parseFloat(d.nilai));
+
+            const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+            gradient.addColorStop(0, "rgba(0, 84, 166, 0.25)");
+            gradient.addColorStop(1, "rgba(0, 84, 166, 0.0)");
+
+            detailChartInstance = new Chart(ctx, {
+                type: currentChartType,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `${currentDetailItem.nama} (${currentDetailItem.satuan})`,
+                        data: values,
+                        borderColor: "#0054A6",
+                        backgroundColor: currentChartType === "bar" ? "rgba(0, 84, 166, 0.85)" : gradient,
+                        borderWidth: currentChartType === "bar" ? 0 : 3,
+                        borderRadius: currentChartType === "bar" ? 8 : 0,
+                        pointBackgroundColor: "#FFFFFF",
+                        pointBorderColor: "#0054A6",
+                        pointBorderWidth: 2.5,
+                        pointRadius: 4.5,
+                        pointHoverRadius: 6.5,
+                        fill: currentChartType === "line",
+                        tension: 0.32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: "#0F172A",
+                            padding: 10,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: (c) => ` ${formatNumberID(c.parsed.y, currentDetailItem.satuan)} ${currentDetailItem.satuan}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: "Plus Jakarta Sans", size: 11, weight: "600" },
+                                color: "#64748B",
+                                maxRotation: 45,
+                                autoSkip: false
+                            }
+                        },
+                        y: {
+                            grid: { color: "#F1F5F9" },
+                            ticks: { font: { family: "Plus Jakarta Sans", size: 11 }, color: "#64748B" }
+                        }
+                    }
+                }
+            });
+        }
+
+        function copyIndicatorSummary() {
+            if (!currentDetailItem) return;
+            const { latestVal, latestPeriod, deltaFormatted } = computeLatestAndDelta(currentDetailItem);
+            const safePubUrl = sanitizeHttpUrl(currentDetailItem.linkPublikasi);
+            const text = `*LADA BASEL — Layanan Data Strategis Kabupaten Bangka Selatan*\n` +
+                `*${currentDetailItem.nama}*\n` +
+                `• Periode (${currentDetailItem.frekuensi}): ${latestPeriod}\n` +
+                `• Capaian: ${formatNumberID(latestVal, currentDetailItem.satuan)} ${currentDetailItem.satuan} (${deltaFormatted})\n` +
+                `• Interpretasi: ${currentDetailItem.interpretasi}\n` +
+                `• Sumber: ${currentDetailItem.sumber}` +
+                (safePubUrl ? `\n• Publikasi: ${safePubUrl}` : "");
+            copyTextToClipboard(text, "Ringkasan indikator berhasil disalin!");
+        }
+
+        function downloadChartPNG() {
+            if (!currentDetailItem || !detailChartInstance) {
+                showToast("Grafik belum siap untuk diunduh.", "error");
+                return;
+            }
+            const sourceCanvas = document.getElementById("detailChartCanvas");
+            const { latestVal, latestPeriod } = computeLatestAndDelta(currentDetailItem);
+
+            // Buat kanvas resolusi tinggi dengan latar putih, header LADA BASEL & sumber data
+            const scale = 2;
+            const width = Math.max(sourceCanvas.width, 900);
+            const headerH = 115;
+            const footerH = 48;
+            const chartH = Math.round((sourceCanvas.height / (sourceCanvas.width || 1)) * (width - 64)) || 420;
+
+            const exportCanvas = document.createElement("canvas");
+            exportCanvas.width = width * scale;
+            exportCanvas.height = (headerH + chartH + footerH) * scale;
+            const ctx = exportCanvas.getContext("2d");
+            ctx.scale(scale, scale);
+
+            // Latar putih bersih
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, width, headerH + chartH + footerH);
+
+            // Pita header hijau tua khas LADA BASEL
+            ctx.fillStyle = "#064E3B";
+            ctx.fillRect(0, 0, width, 6);
+
+            ctx.fillStyle = "#047857";
+            ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText("LADA BASEL  •  BPS KABUPATEN BANGKA SELATAN", 32, 34);
+
+            ctx.fillStyle = "#0F172A";
+            ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(currentDetailItem.nama, 32, 64);
+
+            ctx.fillStyle = "#475569";
+            ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(
+                `Frekuensi: ${currentDetailItem.frekuensi}  |  Capaian Terbaru (${latestPeriod}): ${formatNumberID(latestVal, currentDetailItem.satuan)} ${currentDetailItem.satuan}`,
+                32,
+                89
+            );
+
+            // Gambar grafik Chart.js di tengah
+            ctx.drawImage(sourceCanvas, 32, headerH, width - 64, chartH);
+
+            // Footer sumber
+            ctx.fillStyle = "#F1F5F9";
+            ctx.fillRect(0, headerH + chartH + 4, width, footerH - 4);
+            ctx.fillStyle = "#64748B";
+            ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
+            ctx.fillText(
+                `Sumber: ${currentDetailItem.sumber || "BPS Kabupaten Bangka Selatan"}  •  Diunduh: ${new Date().toLocaleDateString("id-ID")}`,
+                32,
+                headerH + chartH + 30
+            );
+
+            const link = document.createElement("a");
+            link.download = `LADA-BASEL-${slugifyFilename(currentDetailItem.nama)}.png`;
+            link.href = exportCanvas.toDataURL("image/png");
+            link.click();
+            showToast("Grafik PNG berhasil diunduh!", "success");
+        }
+
+        function downloadDataCSV() {
+            if (!currentDetailItem) return;
+            const item = currentDetailItem;
+            const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+            const lines = [
+                ["Portal", "LADA BASEL - BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(","),
+                ["Indikator", item.nama].map(escapeCSV).join(","),
+                ["Kategori", item.kategori].map(escapeCSV).join(","),
+                ["Frekuensi", item.frekuensi].map(escapeCSV).join(","),
+                ["Satuan", item.satuan].map(escapeCSV).join(","),
+                ["Sumber", item.sumber || "BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(","),
+                "",
+                ["Periode", "Nilai", "Satuan"].map(escapeCSV).join(",")
+            ];
+
+            (item.data || []).forEach(row => {
+                lines.push([row.periode, row.nilai, item.satuan].map(escapeCSV).join(","));
+            });
+
+            // Tambahkan BOM UTF-8 agar terbaca rapi saat dibuka langsung di Microsoft Excel
+            const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `LADA-BASEL-${slugifyFilename(item.nama)}.csv`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("Data CSV berhasil diunduh!", "success");
+        }
+
+        /* ===================================================================
+           KEAMANAN LOGIN ADMIN (SHA-256, ANTI BRUTE-FORCE, SERVER TOKEN)
+           =================================================================== */
+        async function sha256Hex(message) {
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(message);
+                const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgBuffer);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+            }
+            // Fallback deterministik jika dijalankan di konteks non-HTTPS
+            let hash = 2166136261;
+            for (let i = 0; i < message.length; i++) {
+                hash ^= message.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return (hash >>> 0).toString(16).padStart(8, "0");
+        }
+
+        function getLockoutState() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_LOCKOUT) || '{"attempts":0,"until":0}');
+            } catch {
+                return { attempts: 0, until: 0 };
+            }
+        }
+
+        function setLockoutState(state) {
+            localStorage.setItem(STORAGE_KEY_LOCKOUT, JSON.stringify(state));
+        }
+
+        function saveAdminSession(token) {
+            adminSessionToken = token || null;
+            isAdminMode = true;
+            sessionStorage.setItem(SESSION_KEY_ADMIN, JSON.stringify({
+                token: adminSessionToken,
+                expiresAt: Date.now() + SESSION_DURATION_MS
+            }));
+        }
+
+        function restoreAdminSession() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_KEY_ADMIN);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.expiresAt && Date.now() < parsed.expiresAt) {
+                    isAdminMode = true;
+                    adminSessionToken = parsed.token || null;
+                } else {
+                    sessionStorage.removeItem(SESSION_KEY_ADMIN);
+                }
+            } catch {
+                sessionStorage.removeItem(SESSION_KEY_ADMIN);
+            }
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.setAttribute("data-lucide", "eye-off");
+            } else {
+                input.type = "password";
+                icon.setAttribute("data-lucide", "eye");
+            }
+            lucide.createIcons();
+        }
+
+        function handleAdminButton() {
+            if (isAdminMode) {
+                openFormModal(null);
+                return;
+            }
+
+            const url = getAppsScriptUrl();
+            const localHash = localStorage.getItem(STORAGE_KEY_LOCAL_AUTH);
+            const isLocalSetup = !url && !localHash;
+
+            document.getElementById("loginUsername").value = "";
+            document.getElementById("loginPassword").value = "";
+            document.getElementById("loginErrorMsg").classList.add("hidden");
+
+            if (isLocalSetup) {
+                document.getElementById("loginModalTitle").textContent = "Buat Akun Admin Lokal";
+                document.getElementById("loginModalSubtitle").textContent = "Pertama kali menggunakan Mode Lokal. Masukkan Username & Password admin (min. 6 karakter) untuk perangkat ini.";
+                document.getElementById("loginSubmitText").textContent = "Simpan & Masuk Admin";
+                document.getElementById("loginSecurityBadge").textContent = "Password disimpan sebagai hash SHA-256 (tidak pernah polos).";
+            } else if (url) {
+                document.getElementById("loginModalTitle").textContent = "Login Mode Admin";
+                document.getElementById("loginModalSubtitle").textContent = "Kredensial diverifikasi langsung oleh server Google Apps Script.";
+                document.getElementById("loginSubmitText").textContent = "Masuk Mode Admin";
+                document.getElementById("loginSecurityBadge").textContent = "Terproteksi Token Server (30 menit) & anti brute-force.";
+            } else {
+                document.getElementById("loginModalTitle").textContent = "Login Admin Lokal";
+                document.getElementById("loginModalSubtitle").textContent = "Masukkan Username & Password admin yang telah Anda buat di perangkat ini.";
+                document.getElementById("loginSubmitText").textContent = "Masuk Mode Admin";
+                document.getElementById("loginSecurityBadge").textContent = "Verifikasi hash SHA-256 & proteksi 3x gagal login.";
+            }
+
+            document.getElementById("pinModal").classList.remove("hidden");
+            lucide.createIcons();
+            setTimeout(() => document.getElementById("loginUsername").focus(), 100);
+        }
+
+        function showLoginError(msg) {
+            const el = document.getElementById("loginErrorMsg");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const lockout = getLockoutState();
+            if (lockout.until && Date.now() < lockout.until) {
+                const sisa = Math.ceil((lockout.until - Date.now()) / 1000);
+                showLoginError(`Terlalu banyak percobaan gagal. Coba lagi dalam ${sisa} detik.`);
+                return;
+            }
+
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const url = getAppsScriptUrl();
+            const localHash = localStorage.getItem(STORAGE_KEY_LOCAL_AUTH);
+            const submitBtn = document.getElementById("loginSubmitBtn");
+
+            if (!username || !password) {
+                showLoginError("Username dan password wajib diisi.");
+                return;
+            }
+
+            // Kasus 1: Setup akun lokal pertama kali (tanpa konfirmasi password)
+            if (!url && !localHash) {
+                if (password.length < 6) {
+                    showLoginError("Password minimal 6 karakter agar lebih aman.");
+                    return;
+                }
+                const newHash = await sha256Hex(`${username.toLowerCase()}::${password}`);
+                localStorage.setItem(STORAGE_KEY_LOCAL_AUTH, newHash);
+                setLockoutState({ attempts: 0, until: 0 });
+                saveAdminSession("local-session");
+                closeModal("pinModal");
+                updateAdminUI();
+                showToast("Akun admin lokal dibuat & Mode Admin aktif!", "success");
+                return;
+            }
+
+            // Kasus 2: Autentikasi Server via Google Apps Script
+            if (url) {
+                submitBtn.disabled = true;
+                document.getElementById("loginSubmitText").textContent = "Memverifikasi...";
+                try {
+                    const res = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "login", username, password })
+                    });
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    const result = await res.json();
+                    if (result.status === "ok" && result.token) {
+                        setLockoutState({ attempts: 0, until: 0 });
+                        saveAdminSession(result.token);
+                        closeModal("pinModal");
+                        updateAdminUI();
+                        showToast("Login terverifikasi server! Mode Admin aktif.", "success");
+                    } else {
+                        registerFailedLogin(result.message || "Username atau password salah.");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showLoginError("Gagal menghubungi server Apps Script. Periksa koneksi atau versi deploy Code.gs.");
+                } finally {
+                    submitBtn.disabled = false;
+                    document.getElementById("loginSubmitText").textContent = "Masuk Mode Admin";
+                }
+                return;
+            }
+
+            // Kasus 3: Login Lokal (verifikasi SHA-256)
+            const inputHash = await sha256Hex(`${username.toLowerCase()}::${password}`);
+            if (inputHash === localHash) {
+                setLockoutState({ attempts: 0, until: 0 });
+                saveAdminSession("local-session");
+                closeModal("pinModal");
+                updateAdminUI();
+                showToast("Mode Admin aktif!", "success");
+            } else {
+                registerFailedLogin("Username atau password salah.");
+            }
+        }
+
+        function registerFailedLogin(baseMsg) {
+            const state = getLockoutState();
+            const attempts = (state.attempts || 0) + 1;
+            if (attempts >= 3) {
+                setLockoutState({ attempts: 0, until: Date.now() + 60000 });
+                showLoginError("3x gagal login. Akses dikunci sementara selama 60 detik.");
+            } else {
+                setLockoutState({ attempts, until: 0 });
+                showLoginError(`${baseMsg} (Sisa percobaan: ${3 - attempts})`);
+            }
+        }
+
+        function logoutAdmin(silent = false) {
+            isAdminMode = false;
+            adminSessionToken = null;
+            sessionStorage.removeItem(SESSION_KEY_ADMIN);
+            closeModal("settingsModal");
+            closeModal("formModal");
+            updateAdminUI();
+            if (!silent) showToast("Keluar dari Mode Admin.", "info");
+        }
+
+        function updateAdminUI() {
+            const btnText = document.getElementById("adminBtnText");
+            const btnIcon = document.getElementById("adminBtnIcon");
+            const logoutBtn = document.getElementById("logoutAdminBtn");
+            const appsScriptBtn = document.getElementById("appsScriptBtn");
+            const banner = document.getElementById("adminBanner");
+            if (isAdminMode) {
+                btnText.textContent = "+ Tambah Indikator";
+                btnIcon.setAttribute("data-lucide", "plus");
+                logoutBtn.classList.remove("hidden");
+                appsScriptBtn.classList.remove("hidden");
+                banner.classList.remove("hidden");
+                banner.classList.add("flex");
+            } else {
+                btnText.textContent = "Mode Admin";
+                btnIcon.setAttribute("data-lucide", "lock");
+                logoutBtn.classList.add("hidden");
+                appsScriptBtn.classList.add("hidden");
+                banner.classList.add("hidden");
+                banner.classList.remove("flex");
+            }
+            lucide.createIcons();
+        }
+
+        function openFormModal(editId = null) {
+            document.getElementById("indicatorForm").reset();
+            document.getElementById("formId").value = "";
+            document.getElementById("historyRowsContainer").innerHTML = "";
+
+            if (editId) {
+                const item = indicators.find(i => i.id === editId);
+                if (!item) return;
+                document.getElementById("formModalTitle").textContent = "Edit Indikator Statistik";
+                document.getElementById("formId").value = item.id;
+                document.getElementById("formNama").value = item.nama;
+                document.getElementById("formKategori").value = item.kategori;
+                document.getElementById("formFrekuensi").value = item.frekuensi;
+                document.getElementById("formSatuan").value = item.satuan;
+                document.getElementById("formArahBaik").value = item.arahBaik || "up";
+                document.getElementById("formSumber").value = item.sumber || "";
+                document.getElementById("formLinkPublikasi").value = item.linkPublikasi || "";
+                document.getElementById("formInterpretasiStandar").value = item.interpretasiStandar || "";
+                document.getElementById("formInterpretasi").value = item.interpretasi || "";
+
+                updatePeriodButtonLabel(item.frekuensi);
+                (item.data || []).forEach(d => appendHistoryRow(item.frekuensi, d.periode, d.nilai));
+            } else {
+                document.getElementById("formModalTitle").textContent = "Tambah Indikator Baru";
+                document.getElementById("formFrekuensi").value = "Tahunan";
+                updatePeriodButtonLabel("Tahunan");
+                appendHistoryRow("Tahunan", "2024", "");
+                appendHistoryRow("Tahunan", "2025", "");
+                appendHistoryRow("Tahunan", "2026", "");
+            }
+
+            document.getElementById("formModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function updatePeriodButtonLabel(freq) {
+            document.getElementById("freqHintLabel").textContent = freq;
+            const btnText = document.getElementById("btnAddNextPeriodText");
+            if (freq === "Bulanan") btnText.textContent = "Tambah Bulan Berikutnya";
+            else if (freq === "Triwulanan") btnText.textContent = "Tambah Triwulan Berikutnya";
+            else btnText.textContent = "Tambah Tahun Berikutnya";
+        }
+
+        function onFrequencyChange() {
+            const freq = document.getElementById("formFrekuensi").value;
+            updatePeriodButtonLabel(freq);
+            const container = document.getElementById("historyRowsContainer");
+            container.innerHTML = "";
+            if (freq === "Bulanan") {
+                appendHistoryRow("Bulanan", "Okt 2026", "");
+                appendHistoryRow("Bulanan", "Nov 2026", "");
+            } else if (freq === "Triwulanan") {
+                appendHistoryRow("Triwulanan", "TW II 2026", "");
+                appendHistoryRow("Triwulanan", "TW III 2026", "");
+            } else {
+                appendHistoryRow("Tahunan", "2025", "");
+                appendHistoryRow("Tahunan", "2026", "");
+            }
+        }
+
+        function appendHistoryRow(freq, periodeStr = "", nilaiVal = "") {
+            const container = document.getElementById("historyRowsContainer");
+            const row = document.createElement("div");
+            row.className = "flex items-center gap-2 history-row";
+
+            let periodInputsHtml = "";
+            if (freq === "Bulanan") {
+                const parts = periodeStr.split(" ");
+                const selMonth = MONTHS.includes(parts[0]) ? parts[0] : "Jan";
+                const selYear = parts[1] || "2026";
+                const monthOpts = MONTHS.map(m => `<option value="${m}" ${m === selMonth ? "selected" : ""}>${m}</option>`).join("");
+                periodInputsHtml = `
+                    <select class="hist-sub w-20 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">${monthOpts}</select>
+                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${selYear}" placeholder="Tahun">
+                `;
+            } else if (freq === "Triwulanan") {
+                const match = periodeStr.match(/^(TW\s[I|V]+)\s(\d{4})$/);
+                const selQ = match ? match[1] : "TW I";
+                const selYear = match ? match[2] : "2026";
+                const qOpts = QUARTERS.map(q => `<option value="${q}" ${q === selQ ? "selected" : ""}>${q}</option>`).join("");
+                periodInputsHtml = `
+                    <select class="hist-sub w-24 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">${qOpts}</select>
+                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${selYear}" placeholder="Tahun">
+                `;
+            } else {
+                periodInputsHtml = `
+                    <input type="number" class="hist-year w-28 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold" value="${periodeStr || "2026"}" placeholder="Tahun">
+                `;
+            }
+
+            row.innerHTML = `
+                ${periodInputsHtml}
+                <input type="number" step="any" placeholder="Nilai (mis: 4.37)" value="${nilaiVal}" class="hist-val flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                <button type="button" onclick="this.parentElement.remove()" class="p-2 text-slate-400 hover:text-rose-500 rounded-lg cursor-pointer" title="Hapus baris">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            `;
+            container.appendChild(row);
+            lucide.createIcons();
+        }
+
+        // Auto-increment periode berikutnya saat tombol "+ Tambah ... Berikutnya" diklik
+        function addNextPeriodRow() {
+            const freq = document.getElementById("formFrekuensi").value;
+            const rows = document.querySelectorAll("#historyRowsContainer .history-row");
+
+            if (rows.length === 0) {
+                if (freq === "Bulanan") appendHistoryRow(freq, "Jan 2026", "");
+                else if (freq === "Triwulanan") appendHistoryRow(freq, "TW I 2026", "");
+                else appendHistoryRow(freq, "2026", "");
+                return;
+            }
+
+            const lastRow = rows[rows.length - 1];
+            const lastYear = parseInt(lastRow.querySelector(".hist-year").value) || 2026;
+
+            if (freq === "Bulanan") {
+                const lastMonth = lastRow.querySelector(".hist-sub").value;
+                const idx = MONTHS.indexOf(lastMonth);
+                const nextIdx = (idx + 1) % 12;
+                const nextYear = nextIdx === 0 ? lastYear + 1 : lastYear;
+                appendHistoryRow(freq, `${MONTHS[nextIdx]} ${nextYear}`, "");
+            } else if (freq === "Triwulanan") {
+                const lastQ = lastRow.querySelector(".hist-sub").value;
+                const idx = QUARTERS.indexOf(lastQ);
+                const nextIdx = (idx + 1) % 4;
+                const nextYear = nextIdx === 0 ? lastYear + 1 : lastYear;
+                appendHistoryRow(freq, `${QUARTERS[nextIdx]} ${nextYear}`, "");
+            } else {
+                appendHistoryRow(freq, String(lastYear + 1), "");
+            }
+
+            const container = document.getElementById("historyRowsContainer");
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function saveIndicator(e) {
+            e.preventDefault();
+            const id = document.getElementById("formId").value;
+            const freq = document.getElementById("formFrekuensi").value;
+
+            const dataArr = [];
+            document.querySelectorAll("#historyRowsContainer .history-row").forEach(row => {
+                const year = row.querySelector(".hist-year").value.trim();
+                const val = parseFloat(row.querySelector(".hist-val").value);
+                if (!year || isNaN(val)) return;
+
+                let periode = year;
+                if (freq === "Bulanan" || freq === "Triwulanan") {
+                    const sub = row.querySelector(".hist-sub").value;
+                    periode = `${sub} ${year}`;
+                }
+                dataArr.push({ periode, nilai: val });
+            });
+
+            if (dataArr.length === 0) {
+                showToast("Tambahkan minimal satu baris data historis yang valid.", "error");
+                return;
+            }
+
+            const rawLink = document.getElementById("formLinkPublikasi").value.trim();
+            if (rawLink && !sanitizeHttpUrl(rawLink)) {
+                showToast("Tautan BRS / Publikasi harus diawali http:// atau https://", "error");
+                return;
+            }
+
+            const newObj = {
+                id: id || "ind-" + Date.now(),
+                nama: document.getElementById("formNama").value.trim(),
+                kategori: document.getElementById("formKategori").value,
+                frekuensi: freq,
+                satuan: document.getElementById("formSatuan").value.trim(),
+                arahBaik: document.getElementById("formArahBaik").value,
+                sumber: document.getElementById("formSumber").value.trim() || "BPS Kabupaten Bangka Selatan",
+                linkPublikasi: sanitizeHttpUrl(rawLink),
+                interpretasiStandar: document.getElementById("formInterpretasiStandar").value.trim(),
+                interpretasi: document.getElementById("formInterpretasi").value.trim(),
+                data: dataArr
+            };
+
+            if (id) {
+                const idx = indicators.findIndex(i => i.id === id);
+                if (idx !== -1) indicators[idx] = newObj;
+            } else {
+                indicators.unshift(newObj);
+            }
+
+            saveLocalData();
+            setLastUpdatedNow();
+            renderCards();
+            closeModal("formModal");
+
+            const url = getAppsScriptUrl();
+            if (url) await pushToAppsScript(url);
+            else showToast(id ? "Indikator diperbarui (Lokal)." : "Indikator baru ditambahkan (Lokal).", "success");
+        }
+
+        function confirmDeleteIndicator(id, nama) {
+            openConfirmModal(
+                "Hapus Indikator?",
+                `Apakah Anda yakin ingin menghapus "${nama}"?`,
+                async () => {
+                    indicators = indicators.filter(i => i.id !== id);
+                    saveLocalData();
+                    setLastUpdatedNow();
+                    renderCards();
+                    closeModal("detailModal");
+                    const url = getAppsScriptUrl();
+                    if (url) await pushToAppsScript(url);
+                    else showToast("Indikator dihapus.", "info");
+                }
+            );
+        }
+
+        /* ===================================================================
+           PENGATURAN APPS SCRIPT & UTILITAS (KHUSUS ADMIN)
+           =================================================================== */
+        function openSettingsModal() {
+            if (!isAdminMode) {
+                showToast("Menu Apps Script hanya tersedia di Mode Admin.", "error");
+                return;
+            }
+            document.getElementById("appsScriptUrlInput").value = getAppsScriptUrl();
+            document.getElementById("settingsModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        async function saveAppsScriptSettings() {
+            const url = document.getElementById("appsScriptUrlInput").value.trim();
+            localStorage.setItem(STORAGE_KEY_URL, url);
+            closeModal("settingsModal");
+            if (url) {
+                await fetchFromAppsScript(url, false);
+            } else {
+                updateSyncBadge("local", "Mode Lokal");
+                showToast("URL Apps Script dikosongkan. Kembali ke Mode Lokal.", "info");
+            }
+        }
+
+        async function testAppsScriptConnection() {
+            const url = document.getElementById("appsScriptUrlInput").value.trim();
+            if (!url) {
+                showToast("Masukkan URL Web App Apps Script terlebih dahulu.", "error");
+                return;
+            }
+            showToast("Menguji koneksi ke Google Sheets...", "info");
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                showToast(`Koneksi berhasil! Ditemukan ${Array.isArray(data) ? data.length : 0} indikator di Sheets.`, "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Koneksi gagal. Pastikan URL benar & akses Web App diset ke 'Anyone'.", "error");
+            }
+        }
+
+        function confirmResetDefault() {
+            openConfirmModal(
+                "Reset ke 8 Data Awal?",
+                "Data lokal akan dikembalikan ke 8 indikator strategis awal Kabupaten Bangka Selatan.",
+                async () => {
+                    indicators = JSON.parse(JSON.stringify(INITIAL_INDICATORS)).map(item => ({
+                        ...item,
+                        linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
+                    }));
+                    saveLocalData();
+                    setLastUpdatedNow();
+                    renderCards();
+                    closeModal("settingsModal");
+                    const url = getAppsScriptUrl();
+                    if (url) await pushToAppsScript(url);
+                    else showToast("Data berhasil direset ke 8 indikator awal.", "success");
+                }
+            );
+        }
+
+        function confirmResetLocalAuth() {
+            openConfirmModal(
+                "Ganti Password Lokal?",
+                "Kredensial admin lokal di browser ini akan dihapus dan Anda akan keluar dari Mode Admin untuk membuat password baru.",
+                () => {
+                    localStorage.removeItem(STORAGE_KEY_LOCAL_AUTH);
+                    logoutAdmin(true);
+                    showToast("Password lokal direset. Klik Mode Admin untuk membuat password baru.", "info");
+                }
+            );
+        }
+
+        function copyAppsScriptCode() {
+            const text = document.getElementById("appsScriptTemplate").textContent;
+            copyTextToClipboard(text, "Kode Apps Script (Code.gs) berhasil disalin!");
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(successMsg, "success");
+        }
+
+        /* ===================================================================
+           HELPER MODAL & TOAST
+           =================================================================== */
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").textContent = message;
+            document.getElementById("confirmOkBtn").onclick = () => {
+                closeModal("confirmModal");
+                onConfirm();
+            };
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            const styles = { success: "bg-emerald-600 text-white", error: "bg-rose-600 text-white", info: "bg-slate-900 text-white" };
+            const icons = { success: "check-circle-2", error: "alert-circle", info: "info" };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold animate-modal ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.25s ease";
+                setTimeout(() => toast.remove(), 250);
+            }, 3500);
+        }
+
+        ["detailModal", "formModal", "pinModal", "settingsModal", "confirmModal"].forEach(id => {
+            document.getElementById(id).addEventListener("click", (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+    </script>
+</body>
+</html>
