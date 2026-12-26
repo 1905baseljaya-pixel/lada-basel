@@ -254,8 +254,14 @@
 
             <!-- Filter Kategori & Banner Admin -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                    <!-- Pill kategori dirender secara dinamis -->
+                <div class="flex items-center gap-2 min-w-0">
+                    <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                        <!-- Pill kategori dirender secara dinamis -->
+                    </div>
+                    <button id="manageCategoriesBtn" type="button" onclick="openCategoryModal()" title="Kelola Master Kategori" class="hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-colors cursor-pointer">
+                        <i data-lucide="tags" class="w-3 h-3"></i>
+                        <span>Kelola Kategori</span>
+                    </button>
                 </div>
                 <div id="adminBanner" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shrink-0">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -376,28 +382,28 @@
                     </div>
                     <div>
                         <p class="text-xs font-semibold text-slate-500">Arah Tren Ideal</p>
-                        <div id="detailIdealDirection" class="mt-2 flex items-center gap-1.5 text-sm font-bold text-slate-700"></div>
+                        <div id="detailIdealDirection" class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-slate-700"></div>
                     </div>
                 </div>
 
-                <!-- Grafik Interaktif Chart.js dengan Tombol Garis / Batang & Unduh -->
+                <!-- Grafik Interaktif (Garis / Batang) & Ekspor -->
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
-                        <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                            <i data-lucide="trending-up" class="w-4 h-4 text-bps-blue"></i>
-                            Grafik Perkembangan Historis
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                            <i data-lucide="activity" class="w-3.5 h-3.5 text-bps-blue"></i>
+                            Visualisasi Tren Data
                         </h4>
                         <div class="flex flex-wrap items-center gap-2">
                             <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl">
-                                <button id="btnChartLine" onclick="switchChartType('line')" class="px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">Garis</button>
-                                <button id="btnChartBar" onclick="switchChartType('bar')" class="px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer">Batang</button>
+                                <button type="button" id="btnChartLine" onclick="switchChartType('line')" class="px-3 py-1 rounded-lg text-xs font-bold bg-white text-bps-blue shadow-sm transition-all cursor-pointer">Garis</button>
+                                <button type="button" id="btnChartBar" onclick="switchChartType('bar')" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition-all cursor-pointer">Batang</button>
                             </div>
-                            <button onclick="downloadChartPNG()" title="Unduh Grafik sebagai Gambar PNG" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-200 transition-colors cursor-pointer">
-                                <i data-lucide="image-down" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <button type="button" onclick="downloadChartPNG()" title="Unduh Grafik (PNG)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors cursor-pointer">
+                                <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
                                 <span>PNG</span>
                             </button>
-                            <button onclick="downloadDataCSV()" title="Unduh Tabel Data sebagai File CSV (Format Excel Indonesia)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-bps-blue border border-slate-200 hover:border-bps-blue/30 transition-colors cursor-pointer">
-                                <i data-lucide="download" class="w-3.5 h-3.5 text-bps-blue"></i>
+                            <button type="button" onclick="downloadDataCSV()" title="Unduh Data (CSV/Excel)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-bps-blue border border-slate-200 transition-colors cursor-pointer">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                                 <span>CSV</span>
                             </button>
                         </div>
@@ -503,13 +509,28 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
-                        <select id="formKategori" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
-                            <option value="Ekonomi">Ekonomi</option>
-                            <option value="Sosial">Sosial</option>
-                            <option value="Ketenagakerjaan">Ketenagakerjaan</option>
-                            <option value="Kependudukan">Kependudukan</option>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <label class="block text-xs font-bold text-slate-700">Kategori *</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="toggleQuickCategoryAdd()" class="inline-flex items-center gap-0.5 text-[11px] font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer">
+                                    <i data-lucide="plus" class="w-3 h-3"></i>
+                                    Tambah Baru
+                                </button>
+                                <button type="button" onclick="openCategoryModal()" class="text-[11px] font-semibold text-slate-500 hover:text-bps-blue cursor-pointer">
+                                    Kelola
+                                </button>
+                            </div>
+                        </div>
+                        <select id="formKategori" required class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                            <!-- Opsi kategori dirender dinamis dari Master Kategori -->
                         </select>
+                        <div id="quickAddCategoryRow" class="hidden mt-2 flex items-center gap-1.5">
+                            <input type="text" id="quickCategoryInput" maxlength="40" placeholder="Nama kategori baru..." onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickCategory();}" class="flex-1 px-3 py-1.5 text-xs border border-emerald-300 rounded-xl bg-emerald-50/40 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+                            <button type="button" onclick="saveQuickCategory()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">Simpan</button>
+                            <button type="button" onclick="toggleQuickCategoryAdd(false)" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer" title="Batal">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div>
@@ -653,7 +674,7 @@
                         </button>
                     </div>
                     <ol class="text-[11px] text-slate-600 list-decimal list-inside space-y-1">
-                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong> (header termasuk <code class="bg-slate-200 px-1 rounded">urutan</code> &amp; <code class="bg-slate-200 px-1 rounded">updatedAt</code> dibuat otomatis saat sinkronisasi).</li>
+                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong> (header termasuk <code class="bg-slate-200 px-1 rounded">urutan</code> &amp; <code class="bg-slate-200 px-1 rounded">updatedAt</code> serta tab opsional <strong>MasterKategori</strong> dibuat otomatis saat sinkronisasi).</li>
                         <li>Klik <strong>Ekstensi &rarr; Apps Script</strong>, lalu tempel kode di bawah ini (sudah dilengkapi <code class="bg-slate-200 px-1 rounded">LockService</code>, batch <code class="bg-slate-200 px-1 rounded">setValues()</code>, dan <em>rate-limit</em> login server).</li>
                         <li><strong>Wajib:</strong> Buka <strong>Setelan Proyek &rarr; Properti Skrip</strong> lalu tambahkan <code class="bg-slate-200 px-1 rounded">ADMIN_USER</code> dan <code class="bg-slate-200 px-1 rounded">ADMIN_PASS</code> (tanpa password hardcoded di kode).</li>
                         <li>Klik <strong>Deploy &rarr; New Deployment &rarr; Web App</strong>, set <em>Who has access</em> ke <strong>Anyone</strong>, lalu salin URL-nya ke kolom di atas.</li>
@@ -664,33 +685,83 @@
   return val;
 }
 
-function doGet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
-  const rows = sheet.getDataRange().getValues();
-  if (rows.length &lt;= 1) {
-    return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+function createJsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function sanitizeCategories(arr) {
+  if (!Array.isArray(arr)) return [];
+  const seen = {};
+  const clean = [];
+  arr.forEach((raw) =&gt; {
+    const name = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!name) return;
+    const key = name.toLowerCase();
+    if (!seen[key]) {
+      seen[key] = true;
+      clean.push(name);
+    }
+  });
+  return clean;
+}
+
+function readCategoriesSheet(ss) {
+  const catSheet = ss.getSheetByName('MasterKategori');
+  if (!catSheet) return [];
+  const rows = catSheet.getDataRange().getValues();
+  if (rows.length &lt;= 1) return [];
+  return sanitizeCategories(rows.slice(1).map((r) =&gt; r[0]));
+}
+
+function writeCategoriesSheet(ss, categories) {
+  const clean = sanitizeCategories(categories);
+  const catSheet = ss.getSheetByName('MasterKategori') || ss.insertSheet('MasterKategori');
+  const rows = [['kategori']];
+  clean.forEach((name) =&gt; rows.push([safeSheetCell(name)]));
+  catSheet.clearContents();
+  catSheet.getRange(1, 1, rows.length, 1).setValues(rows);
+  return clean;
+}
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+    const rows = sheet.getDataRange().getValues();
+
+    let result = [];
+    if (rows.length &gt; 1) {
+      const headers = rows[0].map((h) =&gt; String(h || '').trim());
+      result = rows
+        .slice(1)
+        .filter((r) =&gt; r[0] !== '' &amp;&amp; r[0] !== null &amp;&amp; r[0] !== undefined)
+        .map((r, idx) =&gt; {
+          const obj = {};
+          headers.forEach((h, i) =&gt; { if (h) obj[h] = r[i]; });
+          try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (err) { obj.data = []; }
+          delete obj.dataJson;
+          const u = parseInt(obj.urutan, 10);
+          obj.urutan = isNaN(u) ? idx + 1 : u;
+          return obj;
+        })
+        .sort((a, b) =&gt; a.urutan - b.urutan);
+    }
+
+    if (e &amp;&amp; e.parameter &amp;&amp; String(e.parameter.meta) === '1') {
+      return createJsonResponse({ indicators: result, categories: readCategoriesSheet(ss) });
+    }
+    return createJsonResponse(result);
+  } catch (err) {
+    return createJsonResponse({ status: 'error', message: 'Gagal membaca data spreadsheet: ' + err.message });
   }
-  const headers = rows[0];
-  const result = rows.slice(1)
-    .filter((r) =&gt; r[0] !== '' &amp;&amp; r[0] !== null &amp;&amp; r[0] !== undefined)
-    .map((r, idx) =&gt; {
-      const obj = {};
-      headers.forEach((h, i) =&gt; obj[h] = r[i]);
-      try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (e) { obj.data = []; }
-      delete obj.dataJson;
-      const u = parseInt(obj.urutan, 10);
-      obj.urutan = isNaN(u) ? idx + 1 : u;
-      return obj;
-    })
-    .sort((a, b) =&gt; a.urutan - b.urutan);
-  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
-  const jsonOut = (obj) =&gt; ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
   try {
-    const payload = JSON.parse((e &amp;&amp; e.postData &amp;&amp; e.postData.contents) || '{}');
+    const rawBody = (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) ? e.postData.contents : '{}';
+    const payload = JSON.parse(rawBody);
     const props = PropertiesService.getScriptProperties();
     const cache = CacheService.getScriptCache();
 
@@ -699,49 +770,70 @@ function doPost(e) {
       const lockUntil = parseInt(cache.get('login_lock_until') || '0', 10);
       if (lockUntil &amp;&amp; Date.now() &lt; lockUntil) {
         const sisa = Math.ceil((lockUntil - Date.now()) / 1000);
-        return jsonOut({ status: 'locked', message: 'Login dikunci sementara (' + sisa + ' detik) karena terlalu banyak percobaan gagal.' });
+        return createJsonResponse({ status: 'locked', message: 'Login dikunci sementara (' + sisa + ' detik) karena terlalu banyak percobaan gagal.' });
       }
 
       const validUser = props.getProperty('ADMIN_USER');
       const validPass = props.getProperty('ADMIN_PASS');
       if (!validUser || !validPass) {
-        return jsonOut({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' });
+        return createJsonResponse({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' });
       }
 
-      if (payload.username === validUser &amp;&amp; payload.password === validPass) {
+      const inputUser = typeof payload.username === 'string' ? payload.username : '';
+      const inputPass = typeof payload.password === 'string' ? payload.password : '';
+
+      if (inputUser === validUser &amp;&amp; inputPass === validPass) {
         cache.remove('login_fail_count');
         cache.remove('login_lock_until');
         const token = Utilities.getUuid();
         cache.put('token_' + token, 'valid', 1800); // Berlaku 30 menit
-        return jsonOut({ status: 'ok', token: token });
+        return createJsonResponse({ status: 'ok', token: token });
       }
 
       const fails = parseInt(cache.get('login_fail_count') || '0', 10) + 1;
       if (fails &gt;= 5) {
         cache.remove('login_fail_count');
         cache.put('login_lock_until', String(Date.now() + 120000), 120); // Kunci 2 menit
-        return jsonOut({ status: 'locked', message: '5x gagal login. Akses dikunci sementara selama 2 menit.' });
+        return createJsonResponse({ status: 'locked', message: '5x gagal login. Akses dikunci sementara selama 2 menit.' });
       }
       cache.put('login_fail_count', String(fails), 600);
-      return jsonOut({ status: 'error', message: 'Username atau password salah (sisa percobaan server: ' + (5 - fails) + ')' });
+      return createJsonResponse({ status: 'error', message: 'Username atau password salah (sisa percobaan server: ' + (5 - fails) + ')' });
     }
 
     // 2. Validasi Token sebelum menulis ke Google Sheets
     if (!payload.token || cache.get('token_' + payload.token) !== 'valid') {
-      return jsonOut({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' });
+      return createJsonResponse({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' });
     }
 
-    // Perpanjang masa aktif token 30 menit
     cache.put('token_' + payload.token, 'valid', 1800);
+
+    // 2B. Simpan Master Kategori saja tanpa menyentuh tab Indikator
+    if (payload.action === 'syncCategories') {
+      if (!Array.isArray(payload.categories)) {
+        return createJsonResponse({ status: 'error', message: 'Format daftar kategori tidak valid.' });
+      }
+      const catLock = LockService.getScriptLock();
+      if (!catLock.tryLock(10000)) {
+        return createJsonResponse({ status: 'error', message: 'Server sedang sibuk memproses penyimpanan lain. Coba beberapa detik lagi.' });
+      }
+      try {
+        const ss = SpreadsheetApp.getActiveSpreadsheet();
+        const saved = writeCategoriesSheet(ss, payload.categories);
+        SpreadsheetApp.flush();
+        return createJsonResponse({ status: 'success', categories: saved, count: saved.length });
+      } finally {
+        catLock.releaseLock();
+      }
+    }
 
     // 3. Validasi data &amp; kunci akses tulis (LockService) agar aman dari simpan bersamaan
     if (!Array.isArray(payload.data)) {
-      return jsonOut({ status: 'error', message: 'Format data tidak valid.' });
+      return createJsonResponse({ status: 'error', message: 'Format data tidak valid.' });
     }
 
     const lock = LockService.getScriptLock();
     if (!lock.tryLock(10000)) {
-      return jsonOut({ status: 'error', message: 'Server sedang sibuk memproses penyimpanan lain. Coba beberapa detik lagi.' });
+      return createJsonResponse({ status: 'error', message: 'Server sedang sibuk memproses penyimpanan lain. Coba beberapa detik lagi.' });
     }
 
     try {
@@ -773,15 +865,74 @@ function doPost(e) {
 
       sheet.clearContents();
       sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
+      if (Array.isArray(payload.categories)) {
+        writeCategoriesSheet(ss, payload.categories);
+      }
       SpreadsheetApp.flush();
-      return jsonOut({ status: 'success', count: items.length, updatedAt: nowIso });
+      return createJsonResponse({ status: 'success', count: items.length, updatedAt: nowIso });
     } finally {
       lock.releaseLock();
     }
   } catch (err) {
-    return jsonOut({ status: 'error', message: 'Kesalahan server: ' + err.message });
+    return createJsonResponse({ status: 'error', message: 'Kesalahan server: ' + err.message });
   }
 }</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 6: KELOLA MASTER KATEGORI (KHUSUS ADMIN)
+         ===================================================================== -->
+    <div id="categoryModal" class="fixed inset-0 z-[55] hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto animate-modal border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="tags" class="w-5 h-5 text-emerald-700"></i>
+                        Kelola Master Kategori
+                    </h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Tambah, ubah nama, atau hapus kategori indikator.</p>
+                </div>
+                <button type="button" onclick="closeModal('categoryModal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- Form Tambah Kategori Baru -->
+                <form onsubmit="addMasterCategory(event)" class="flex items-center gap-2">
+                    <input type="text" id="newCategoryInput" maxlength="40" placeholder="Contoh: Pertanian, Pariwisata, Harga & IPH..." class="flex-1 px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" required>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-colors cursor-pointer shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Tambah
+                    </button>
+                </form>
+
+                <!-- Daftar Master Kategori -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Daftar Kategori Aktif</span>
+                        <span id="categoryMasterCount" class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="categoryMasterList" class="divide-y divide-slate-200/70 max-h-72 overflow-y-auto">
+                        <!-- Dirender dinamis -->
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    <strong>Catatan:</strong> Mengubah nama kategori akan otomatis memperbarui seluruh indikator yang memakainya. Kategori yang masih digunakan indikator tidak dapat dihapus sebelum indikatornya dipindahkan ke kategori lain.
+                </p>
+
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="confirmResetDefaultCategories()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Reset ke 4 Default
+                    </button>
+                    <button type="button" onclick="closeModal('categoryModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+                        Selesai
+                    </button>
                 </div>
             </div>
         </div>
@@ -812,6 +963,7 @@ function doPost(e) {
         const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMvVWF9wQFNaHlU7OvxpkYFybfhqvbKw-FHP2b1ryxpNh9RnOoKQiKwXNKEhBbJCfn/exec";
 
         const STORAGE_KEY_DATA = "lada_basel_v1_data";
+        const STORAGE_KEY_CATEGORIES = "lada_basel_v1_categories";
         const STORAGE_KEY_URL = "lada_basel_v1_url";
         const STORAGE_KEY_UPDATED = "lada_basel_v1_last_updated";
         const STORAGE_KEY_LOCAL_AUTH = "lada_basel_v1_local_auth_hash";
@@ -821,8 +973,7 @@ function doPost(e) {
 
         const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         const QUARTERS = ["TW I", "TW II", "TW III", "TW IV"];
-        const CATEGORIES = ["Semua", "Ekonomi", "Sosial", "Ketenagakerjaan", "Kependudukan"];
-
+        const DEFAULT_CATEGORIES = ["Ekonomi", "Sosial", "Ketenagakerjaan", "Kependudukan"];
         /* ===================================================================
            8 INDIKATOR STRATEGIS AWAL (BULANAN, TRIWULANAN, TAHUNAN)
            =================================================================== */
@@ -999,6 +1150,8 @@ function doPost(e) {
            STATE APLIKASI
            =================================================================== */
         let indicators = [];
+        let masterCategories = [...DEFAULT_CATEGORIES];
+        let editingCategoryName = null;
         let activeCategory = "Semua";
         let activeFrequency = "Semua";
         let isAdminMode = false;
@@ -1015,9 +1168,12 @@ function doPost(e) {
         window.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("footerYear").textContent = new Date().getFullYear();
             restoreAdminSession();
+            loadLocalCategories();
             const hasSavedLocal = loadLocalData();
+            mergeCategoriesFromIndicators(indicators);
             updateFrequencyButtons();
             renderCategoryPills();
+            renderCategorySelect();
             lucide.createIcons();
 
             const url = getAppsScriptUrl();
@@ -1222,6 +1378,59 @@ function doPost(e) {
             return (saved && saved.trim() !== "") ? saved.trim() : DEFAULT_APPS_SCRIPT_URL.trim();
         }
 
+        function normalizeCategoryName(name) {
+            return String(name || "").trim().replace(/\s+/g, " ");
+        }
+
+        function dedupeCategories(list) {
+            const seen = new Set();
+            const result = [];
+            (Array.isArray(list) ? list : []).forEach(raw => {
+                const name = normalizeCategoryName(raw);
+                if (!name) return;
+                const key = name.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    result.push(name);
+                }
+            });
+            return result;
+        }
+
+        function loadLocalCategories() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_CATEGORIES);
+                if (raw) {
+                    const parsed = dedupeCategories(JSON.parse(raw));
+                    if (parsed.length > 0) {
+                        masterCategories = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Gagal memuat master kategori:", e);
+            }
+            masterCategories = [...DEFAULT_CATEGORIES];
+        }
+
+        function saveLocalCategories() {
+            try {
+                masterCategories = dedupeCategories(masterCategories);
+                localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(masterCategories));
+            } catch (e) {
+                console.error("Gagal menyimpan master kategori:", e);
+            }
+        }
+
+        function mergeCategoriesFromIndicators(list) {
+            const fromData = (Array.isArray(list) ? list : []).map(i => i.kategori);
+            const merged = dedupeCategories([...masterCategories, ...fromData]);
+            if (merged.length > 0) {
+                masterCategories = merged;
+                saveLocalCategories();
+            }
+        }
+
         function loadLocalData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_DATA);
@@ -1267,18 +1476,39 @@ function doPost(e) {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
-                const res = await fetch(url, { signal: controller.signal });
+                const metaUrl = url + (url.includes("?") ? "&" : "?") + "meta=1";
+                const res = await fetch(metaUrl, { signal: controller.signal });
                 if (!res.ok) throw new Error("HTTP " + res.status);
-                const data = await res.json();
+                const payload = await res.json();
+                // Kompatibel dengan Code.gs lama (mengembalikan array) maupun baru ({ indicators, categories })
+                const isMetaFormat = payload && !Array.isArray(payload) && Array.isArray(payload.indicators);
+                const data = isMetaFormat ? payload.indicators : payload;
+                const remoteCats = isMetaFormat && Array.isArray(payload.categories) ? dedupeCategories(payload.categories) : [];
+
                 if (Array.isArray(data) && data.length > 0) {
                     indicators = normalizeIndicators(data);
                     isUsingSampleData = false;
+                    // Jika tab MasterKategori sudah terisi di server, jadikan rujukan utama (plus kategori aktif di indikator)
+                    if (remoteCats.length > 0) {
+                        masterCategories = dedupeCategories([...remoteCats, ...indicators.map(i => i.kategori)]);
+                    } else {
+                        masterCategories = dedupeCategories([...DEFAULT_CATEGORIES, ...masterCategories, ...indicators.map(i => i.kategori)]);
+                    }
+                    saveLocalCategories();
                     saveLocalData();
+                    renderCategoryPills();
+                    renderCategorySelect();
                     setLastUpdatedTimestamp(getLatestDataUpdatedAt(indicators));
                     setDataSourceBanner("live");
                     updateSyncBadge("live", "Live Google Sheets");
                     if (!silent) showToast("Data berhasil disinkronkan dari Google Sheets.", "success");
                 } else {
+                    if (remoteCats.length > 0) {
+                        masterCategories = dedupeCategories([...remoteCats, ...indicators.map(i => i.kategori)]);
+                        saveLocalCategories();
+                        renderCategoryPills();
+                        renderCategorySelect();
+                    }
                     setDataSourceBanner("empty-sheet");
                     updateLastUpdatedDisplay();
                     updateSyncBadge("live", "Sheets Terhubung (Kosong)");
@@ -1313,6 +1543,7 @@ function doPost(e) {
                     body: JSON.stringify({
                         action: "syncAll",
                         token: adminSessionToken || "",
+                        categories: masterCategories,
                         data: indicators
                     })
                 });
@@ -1322,23 +1553,76 @@ function doPost(e) {
                     logoutAdmin(true);
                     updateSyncBadge("error", "Sesi Berakhir");
                     showToast("Sesi admin kedaluwarsa. Silakan login ulang untuk menyimpan ke Sheets.", "error");
-                    return;
+                    return false;
                 }
                 if (result.status === "error") {
                     updateSyncBadge("error", "Gagal Simpan Sheets");
-                    showToast(result.message || "Gagal menyimpan data ke Google Sheets.", "error");
-                    return;
+                    showToast(result.message || "Gagal menyimpan ke Google Sheets.", "error");
+                    return false;
                 }
-                const latestIso = getLatestDataUpdatedAt(indicators) || result.updatedAt || "";
-                if (latestIso) setLastUpdatedTimestamp(latestIso);
+                if (result.updatedAt) setLastUpdatedTimestamp(result.updatedAt);
                 setDataSourceBanner("live");
                 updateSyncBadge("live", "Live Google Sheets");
                 showToast("Perubahan berhasil disimpan ke Google Sheets!", "success");
+                return true;
             } catch (err) {
                 console.error(err);
                 setDataSourceBanner("offline-cache");
-                updateSyncBadge("error", "Simpan Lokal (Gagal Sync)");
-                showToast(err.name === "AbortError" ? "Penyimpanan timeout. Data tersimpan lokal sementara." : "Tersimpan lokal, namun gagal sinkron ke Google Sheets.", "error");
+                updateSyncBadge("error", "Tersimpan Lokal (Gagal Sync)");
+                showToast(
+                    err.name === "AbortError"
+                        ? "Penyimpanan ke Sheets terlalu lama (timeout). Data tersimpan lokal."
+                        : "Tersimpan lokal, namun gagal sinkron ke Google Sheets.",
+                    "error"
+                );
+                return false;
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        }
+
+        async function pushCategoriesToAppsScript(url) {
+            updateSyncBadge("loading", "Menyimpan kategori...");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            try {
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        action: "syncCategories",
+                        token: adminSessionToken || "",
+                        categories: masterCategories
+                    })
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const result = await res.json();
+                if (result.status === "unauthorized") {
+                    logoutAdmin(true);
+                    updateSyncBadge("error", "Sesi Berakhir");
+                    showToast("Sesi admin kedaluwarsa. Silakan login ulang untuk menyimpan ke Sheets.", "error");
+                    return false;
+                }
+                if (result.status === "error") {
+                    // Fallback halus jika pengguna masih memasang Code.gs versi sebelum tab MasterKategori
+                    if (String(result.message || "").includes("Format data tidak valid")) {
+                        updateSyncBadge("live", "Live Google Sheets");
+                        showToast("Kategori tersimpan lokal. Perbarui Code.gs untuk sinkronisasi tab MasterKategori, atau akan ikut tersimpan saat dipakai indikator.", "info");
+                        return true;
+                    }
+                    updateSyncBadge("error", "Gagal Simpan Kategori");
+                    showToast(result.message || "Gagal menyimpan master kategori ke Google Sheets.", "error");
+                    return false;
+                }
+                updateSyncBadge("live", "Live Google Sheets");
+                showToast("Master kategori tersinkron ke Google Sheets!", "success");
+                return true;
+            } catch (err) {
+                console.error(err);
+                updateSyncBadge("error", "Kategori Lokal (Gagal Sync)");
+                showToast("Kategori tersimpan lokal, namun gagal sinkron ke Google Sheets.", "error");
+                return false;
             } finally {
                 clearTimeout(timeoutId);
             }
@@ -1456,14 +1740,34 @@ function doPost(e) {
         }
 
         function renderCategoryPills() {
+            if (activeCategory !== "Semua" && !masterCategories.includes(activeCategory)) {
+                activeCategory = "Semua";
+            }
             const container = document.getElementById("categoryPills");
-            container.innerHTML = CATEGORIES.map(cat => {
+            const filterCats = ["Semua", ...masterCategories];
+            container.innerHTML = filterCats.map(cat => {
                 const isActive = activeCategory === cat;
                 const cls = isActive
                     ? "bg-bps-blue text-white border-bps-blue shadow-sm"
                     : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200";
                 return `<button data-cat="${escapeHtml(cat)}" onclick="selectCategory(this.dataset.cat)" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${cls}">${escapeHtml(cat)}</button>`;
             }).join("");
+        }
+
+        function renderCategorySelect(selectedValue = "") {
+            const select = document.getElementById("formKategori");
+            if (!select) return;
+            const target = normalizeCategoryName(selectedValue) || select.value || masterCategories[0] || "";
+            const options = target && !masterCategories.some(c => c.toLowerCase() === target.toLowerCase())
+                ? dedupeCategories([...masterCategories, target])
+                : masterCategories;
+            select.innerHTML = options.map(cat =>
+                `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+            ).join("");
+            if (target) {
+                const matched = options.find(c => c.toLowerCase() === target.toLowerCase());
+                if (matched) select.value = matched;
+            }
         }
 
         function selectCategory(cat) {
@@ -2104,6 +2408,7 @@ function doPost(e) {
             adminSessionToken = null;
             sessionStorage.removeItem(SESSION_KEY_ADMIN);
             closeModal("settingsModal");
+            closeModal("categoryModal");
             closeModal("formModal");
             updateAdminUI();
             if (!silent) showToast("Keluar dari Mode Admin.", "info");
@@ -2114,12 +2419,14 @@ function doPost(e) {
             const btnIcon = document.getElementById("adminBtnIcon");
             const logoutBtn = document.getElementById("logoutAdminBtn");
             const appsScriptBtn = document.getElementById("appsScriptBtn");
+            const manageCatBtn = document.getElementById("manageCategoriesBtn");
             const banner = document.getElementById("adminBanner");
             if (isAdminMode) {
                 btnText.textContent = "+ Tambah Indikator";
                 btnIcon.setAttribute("data-lucide", "plus");
                 logoutBtn.classList.remove("hidden");
                 appsScriptBtn.classList.remove("hidden");
+                if (manageCatBtn) manageCatBtn.classList.remove("hidden");
                 banner.classList.remove("hidden");
                 banner.classList.add("flex");
             } else {
@@ -2127,6 +2434,7 @@ function doPost(e) {
                 btnIcon.setAttribute("data-lucide", "lock");
                 logoutBtn.classList.add("hidden");
                 appsScriptBtn.classList.add("hidden");
+                if (manageCatBtn) manageCatBtn.classList.add("hidden");
                 banner.classList.add("hidden");
                 banner.classList.remove("flex");
             }
@@ -2138,6 +2446,7 @@ function doPost(e) {
             document.getElementById("indicatorForm").reset();
             document.getElementById("formId").value = "";
             document.getElementById("historyRowsContainer").innerHTML = "";
+            toggleQuickCategoryAdd(false);
 
             if (editId) {
                 const item = indicators.find(i => i.id === editId);
@@ -2145,7 +2454,7 @@ function doPost(e) {
                 document.getElementById("formModalTitle").textContent = "Edit Indikator Statistik";
                 document.getElementById("formId").value = item.id;
                 document.getElementById("formNama").value = item.nama;
-                document.getElementById("formKategori").value = item.kategori;
+                renderCategorySelect(item.kategori);
                 document.getElementById("formFrekuensi").value = item.frekuensi;
                 document.getElementById("formSatuan").value = item.satuan;
                 document.getElementById("formArahBaik").value = item.arahBaik || "up";
@@ -2159,6 +2468,7 @@ function doPost(e) {
                 (item.data || []).forEach(d => appendHistoryRow(item.frekuensi, d.periode, d.nilai));
             } else {
                 document.getElementById("formModalTitle").textContent = "Tambah Indikator Baru";
+                renderCategorySelect(activeCategory !== "Semua" ? activeCategory : (masterCategories[0] || ""));
                 document.getElementById("formFrekuensi").value = "Tahunan";
                 document.getElementById("formUrutan").value = indicators.length + 1;
                 updatePeriodButtonLabel("Tahunan");
@@ -2323,7 +2633,7 @@ function doPost(e) {
                 id: id || "ind-" + Date.now(),
                 urutan,
                 nama: document.getElementById("formNama").value.trim(),
-                kategori: document.getElementById("formKategori").value,
+                kategori: normalizeCategoryName(document.getElementById("formKategori").value) || (masterCategories[0] || "Ekonomi"),
                 frekuensi: freq,
                 satuan: document.getElementById("formSatuan").value.trim(),
                 arahBaik: document.getElementById("formArahBaik").value,
@@ -2343,6 +2653,8 @@ function doPost(e) {
             }
 
             indicators = sortIndicators(indicators);
+            mergeCategoriesFromIndicators(indicators);
+            renderCategoryPills();
             isUsingSampleData = false;
             saveLocalData();
             setLastUpdatedTimestamp(nowIso);
@@ -2367,6 +2679,250 @@ function doPost(e) {
                     const url = getAppsScriptUrl();
                     if (url) await pushToAppsScript(url);
                     else showToast("Indikator dihapus.", "info");
+                }
+            );
+        }
+
+        /* ===================================================================
+           KELOLA MASTER KATEGORI & TAMBAH CEPAT DI FORM (KHUSUS ADMIN)
+           =================================================================== */
+        function toggleQuickCategoryAdd(forceState) {
+            const row = document.getElementById("quickAddCategoryRow");
+            const input = document.getElementById("quickCategoryInput");
+            if (!row || !input) return;
+            const willShow = typeof forceState === "boolean" ? forceState : row.classList.contains("hidden");
+            if (willShow) {
+                row.classList.remove("hidden");
+                input.value = "";
+                setTimeout(() => input.focus(), 50);
+                lucide.createIcons();
+            } else {
+                row.classList.add("hidden");
+                input.value = "";
+            }
+        }
+
+        async function saveQuickCategory() {
+            const input = document.getElementById("quickCategoryInput");
+            const name = normalizeCategoryName(input.value);
+            if (!name) {
+                showToast("Nama kategori baru tidak boleh kosong.", "error");
+                return;
+            }
+            const existing = masterCategories.find(c => c.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                renderCategorySelect(existing);
+                toggleQuickCategoryAdd(false);
+                showToast(`Kategori "${existing}" sudah ada dan langsung dipilih.`, "info");
+                return;
+            }
+            masterCategories.push(name);
+            saveLocalCategories();
+            renderCategoryPills();
+            renderCategorySelect(name);
+            toggleQuickCategoryAdd(false);
+
+            const url = getAppsScriptUrl();
+            if (url) await pushCategoriesToAppsScript(url);
+            else showToast(`Kategori "${name}" ditambahkan & dipilih.`, "success");
+        }
+
+        function openCategoryModal() {
+            if (!isAdminMode) {
+                showToast("Pengelolaan master kategori hanya tersedia di Mode Admin.", "error");
+                return;
+            }
+            editingCategoryName = null;
+            document.getElementById("newCategoryInput").value = "";
+            renderCategoryMasterList();
+            document.getElementById("categoryModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function renderCategoryMasterList() {
+            const listEl = document.getElementById("categoryMasterList");
+            const countEl = document.getElementById("categoryMasterCount");
+            if (!listEl) return;
+            if (countEl) countEl.textContent = masterCategories.length;
+
+            if (masterCategories.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Belum ada kategori.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = masterCategories.map(cat => {
+                const usedCount = indicators.filter(i => i.kategori === cat).length;
+                if (editingCategoryName === cat) {
+                    return `
+                        <div class="px-4 py-2.5 bg-white flex items-center gap-2">
+                            <input type="text" id="editCategoryInput" maxlength="40" value="${escapeHtml(cat)}" data-old="${escapeHtml(cat)}" onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditCategory(this.dataset.old);}else if(event.key==='Escape'){event.stopPropagation();cancelEditCategory();}" class="flex-1 px-3 py-1.5 text-xs font-semibold border border-bps-blue/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                            <button type="button" data-old="${escapeHtml(cat)}" onclick="saveEditCategory(this.dataset.old)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-bps-blue hover:bg-bps-dark text-white cursor-pointer">Simpan</button>
+                            <button type="button" onclick="cancelEditCategory()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer" title="Batal">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                const delDisabled = usedCount > 0 || masterCategories.length <= 1;
+                const delTitle = masterCategories.length <= 1
+                    ? "Minimal harus tersisa 1 kategori"
+                    : (usedCount > 0 ? `Tidak bisa dihapus (dipakai ${usedCount} indikator)` : "Hapus kategori");
+                return `
+                    <div class="px-4 py-2.5 bg-white hover:bg-slate-50/80 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(cat)}</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${usedCount > 0 ? "bg-blue-50 text-bps-blue border border-blue-200/60" : "bg-slate-100 text-slate-500"}">${usedCount} indikator</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-cat="${escapeHtml(cat)}" onclick="startEditCategory(this.dataset.cat)" title="Ubah nama kategori" class="p-1.5 rounded-lg text-slate-500 hover:text-bps-blue hover:bg-blue-50 transition-colors cursor-pointer">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-cat="${escapeHtml(cat)}" onclick="confirmDeleteCategory(this.dataset.cat)" title="${escapeHtml(delTitle)}" class="p-1.5 rounded-lg transition-colors ${delDisabled ? "text-slate-300 cursor-not-allowed" : "text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"}">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            lucide.createIcons();
+            if (editingCategoryName) {
+                const editInput = document.getElementById("editCategoryInput");
+                if (editInput) {
+                    editInput.focus();
+                    editInput.select();
+                }
+            }
+        }
+
+        async function addMasterCategory(e) {
+            e.preventDefault();
+            const input = document.getElementById("newCategoryInput");
+            const name = normalizeCategoryName(input.value);
+            if (!name) {
+                showToast("Nama kategori tidak boleh kosong.", "error");
+                return;
+            }
+            if (masterCategories.some(c => c.toLowerCase() === name.toLowerCase())) {
+                showToast(`Kategori "${name}" sudah ada di daftar.`, "error");
+                return;
+            }
+            masterCategories.push(name);
+            saveLocalCategories();
+            input.value = "";
+            renderCategoryMasterList();
+            renderCategoryPills();
+            renderCategorySelect();
+
+            const url = getAppsScriptUrl();
+            if (url) await pushCategoriesToAppsScript(url);
+            else showToast(`Kategori "${name}" berhasil ditambahkan.`, "success");
+        }
+
+        function startEditCategory(cat) {
+            editingCategoryName = cat;
+            renderCategoryMasterList();
+        }
+
+        function cancelEditCategory() {
+            editingCategoryName = null;
+            renderCategoryMasterList();
+        }
+
+        async function saveEditCategory(oldCat) {
+            const input = document.getElementById("editCategoryInput");
+            if (!input) return;
+            const newCat = normalizeCategoryName(input.value);
+            if (!newCat) {
+                showToast("Nama kategori tidak boleh kosong.", "error");
+                return;
+            }
+            if (newCat === oldCat) {
+                cancelEditCategory();
+                return;
+            }
+            const conflict = masterCategories.some(c => c !== oldCat && c.toLowerCase() === newCat.toLowerCase());
+            if (conflict) {
+                showToast(`Kategori "${newCat}" sudah digunakan.`, "error");
+                return;
+            }
+
+            const catIdx = masterCategories.indexOf(oldCat);
+            if (catIdx !== -1) masterCategories[catIdx] = newCat;
+            if (activeCategory === oldCat) activeCategory = newCat;
+
+            let updatedIndicatorsCount = 0;
+            const nowIso = new Date().toISOString();
+            indicators = indicators.map(item => {
+                if (item.kategori === oldCat) {
+                    updatedIndicatorsCount++;
+                    return { ...item, kategori: newCat, updatedAt: nowIso };
+                }
+                return item;
+            });
+
+            editingCategoryName = null;
+            saveLocalCategories();
+            if (updatedIndicatorsCount > 0) {
+                saveLocalData();
+                setLastUpdatedTimestamp(nowIso);
+            }
+            renderCategoryMasterList();
+            renderCategoryPills();
+            renderCategorySelect(document.getElementById("formKategori").value === oldCat ? newCat : undefined);
+            renderCards();
+
+            const url = getAppsScriptUrl();
+            if (url) {
+                if (updatedIndicatorsCount > 0) await pushToAppsScript(url);
+                else await pushCategoriesToAppsScript(url);
+            } else {
+                showToast(`Kategori diubah menjadi "${newCat}"${updatedIndicatorsCount > 0 ? ` (${updatedIndicatorsCount} indikator diperbarui)` : ""}.`, "success");
+            }
+        }
+
+        function confirmDeleteCategory(cat) {
+            const usedCount = indicators.filter(i => i.kategori === cat).length;
+            if (masterCategories.length <= 1) {
+                showToast("Minimal harus tersisa 1 kategori aktif.", "error");
+                return;
+            }
+            if (usedCount > 0) {
+                showToast(`Kategori "${cat}" masih dipakai oleh ${usedCount} indikator. Pindahkan dulu sebelum menghapus.`, "error");
+                return;
+            }
+            openConfirmModal(
+                "Hapus Kategori?",
+                `Apakah Anda yakin ingin menghapus kategori "${cat}" dari master?`,
+                async () => {
+                    masterCategories = masterCategories.filter(c => c !== cat);
+                    if (activeCategory === cat) activeCategory = "Semua";
+                    saveLocalCategories();
+                    renderCategoryMasterList();
+                    renderCategoryPills();
+                    renderCategorySelect();
+
+                    const url = getAppsScriptUrl();
+                    if (url) await pushCategoriesToAppsScript(url);
+                    else showToast(`Kategori "${cat}" berhasil dihapus.`, "info");
+                }
+            );
+        }
+
+        function confirmResetDefaultCategories() {
+            openConfirmModal(
+                "Reset ke 4 Kategori Default?",
+                "Daftar master akan dikembalikan ke Ekonomi, Sosial, Ketenagakerjaan, dan Kependudukan (kategori yang masih dipakai indikator tetap dipertahankan).",
+                async () => {
+                    masterCategories = dedupeCategories([...DEFAULT_CATEGORIES, ...indicators.map(i => i.kategori)]);
+                    editingCategoryName = null;
+                    saveLocalCategories();
+                    renderCategoryMasterList();
+                    renderCategoryPills();
+                    renderCategorySelect();
+
+                    const url = getAppsScriptUrl();
+                    if (url) await pushCategoriesToAppsScript(url);
+                    else showToast("Master kategori direset ke 4 kategori default.", "success");
                 }
             );
         }
@@ -2509,7 +3065,7 @@ function doPost(e) {
             }, 3500);
         }
 
-        ["detailModal", "formModal", "pinModal", "settingsModal", "confirmModal"].forEach(id => {
+        ["detailModal", "formModal", "pinModal", "settingsModal", "categoryModal", "confirmModal"].forEach(id => {
             document.getElementById(id).addEventListener("click", (e) => {
                 if (e.target.id === id) closeModal(id);
             });
@@ -2518,7 +3074,7 @@ function doPost(e) {
         // Tutup modal teratas dengan tombol Esc
         document.addEventListener("keydown", (e) => {
             if (e.key !== "Escape") return;
-            const modalOrder = ["confirmModal", "settingsModal", "formModal", "pinModal", "detailModal"];
+            const modalOrder = ["confirmModal", "categoryModal", "settingsModal", "formModal", "pinModal", "detailModal"];
             for (const id of modalOrder) {
                 const el = document.getElementById(id);
                 if (el && !el.classList.contains("hidden")) {
