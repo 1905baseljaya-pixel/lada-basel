@@ -636,52 +636,64 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Web App Google Apps Script</label>
                     <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30 focus:border-bps-blue">
                     <p class="text-[11px] text-slate-500 mt-1.5">
-                        Untuk deployment GitHub/Vercel agar langsung terhubung bagi semua pengunjung, tempelkan URL ini pada konstanta <code class="bg-slate-100 px-1 rounded">DEFAULT_APPS_SCRIPT_URL</code> di bagian atas skrip.
+                        Wajib menggunakan URL Web App berakhiran <code class="bg-slate-100 px-1 rounded">/exec</code> (bukan <code class="bg-slate-100 px-1 rounded">/dev</code>). Untuk deployment GitHub/Vercel agar langsung terhubung bagi semua pengunjung, tempelkan URL ini pada konstanta <code class="bg-slate-100 px-1 rounded">DEFAULT_APPS_SCRIPT_URL</code> di bagian atas skrip.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="saveAppsScriptSettings()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-bps-blue hover:bg-bps-dark text-white transition-colors cursor-pointer">
-                        Simpan & Sinkronkan
+                <!-- Tombol Aksi Pengaturan Apps Script -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="saveAppsScriptSettings()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-bps-blue hover:bg-bps-dark text-white shadow-sm transition-colors cursor-pointer">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        Simpan &amp; Sinkronkan
                     </button>
-                    <button onclick="testAppsScriptConnection()" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
+                    <button type="button" onclick="testAppsScriptConnection()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors cursor-pointer">
+                        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
                         Tes Koneksi
                     </button>
-                    <button onclick="refreshData(); closeModal('settingsModal');" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
-                        Muat Ulang dari Sheets
-                    </button>
-                </div>
-
-                <!-- Utilitas -->
-                <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2.5">
-                    <button onclick="confirmResetDefault()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors cursor-pointer">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <button type="button" onclick="confirmResetDefault()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition-colors cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         Reset ke 8 Data Awal
                     </button>
-                    <button onclick="confirmResetLocalAuth()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
-                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <button type="button" onclick="confirmResetLocalAuth()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                         Ganti Password Lokal
                     </button>
                 </div>
 
-                <!-- Panduan & Template Code.gs -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-extrabold text-slate-800">Template Google Apps Script (Code.gs)</h4>
-                        <button onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
-                            <i data-lucide="copy" class="w-3 h-3"></i>
+                <!-- Kotak Template Kode Code.gs -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+                            <i data-lucide="code-2" class="w-4 h-4 text-emerald-700"></i>
+                            Template Google Apps Script (Code.gs)
+                        </h4>
+                        <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 hover:bg-slate-700 text-white shadow-sm transition-colors cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                             Salin Kode Code.gs
                         </button>
                     </div>
-                    <ol class="text-[11px] text-slate-600 list-decimal list-inside space-y-1">
-                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong> (header termasuk <code class="bg-slate-200 px-1 rounded">urutan</code> &amp; <code class="bg-slate-200 px-1 rounded">updatedAt</code> serta tab opsional <strong>MasterKategori</strong> dibuat otomatis saat sinkronisasi).</li>
-                        <li>Klik <strong>Ekstensi &rarr; Apps Script</strong>, lalu tempel kode di bawah ini (sudah dilengkapi <code class="bg-slate-200 px-1 rounded">LockService</code>, batch <code class="bg-slate-200 px-1 rounded">setValues()</code>, dan <em>rate-limit</em> login server).</li>
-                        <li><strong>Wajib:</strong> Buka <strong>Setelan Proyek &rarr; Properti Skrip</strong> lalu tambahkan <code class="bg-slate-200 px-1 rounded">ADMIN_USER</code> dan <code class="bg-slate-200 px-1 rounded">ADMIN_PASS</code> (tanpa password hardcoded di kode).</li>
-                        <li>Klik <strong>Deploy &rarr; New Deployment &rarr; Web App</strong>, set <em>Who has access</em> ke <strong>Anyone</strong>, lalu salin URL-nya ke kolom di atas.</li>
-                    </ol>
-                    <pre id="appsScriptTemplate" class="text-[10px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto leading-relaxed">function safeSheetCell(val) {
+                    <pre id="appsScriptTemplate" class="text-[10px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto leading-relaxed">const SHEET_INDIKATOR = 'Indikator';
+const SHEET_MASTER_KATEGORI = 'MasterKategori';
+const DEFAULT_CATEGORIES = ['Ekonomi', 'Sosial', 'Ketenagakerjaan', 'Kependudukan'];
+const INDIKATOR_HEADERS = [
+  'id',
+  'urutan',
+  'nama',
+  'kategori',
+  'frekuensi',
+  'satuan',
+  'arahBaik',
+  'sumber',
+  'linkPublikasi',
+  'interpretasiStandar',
+  'interpretasi',
+  'updatedAt',
+  'dataJson'
+];
+
+function safeSheetCell(val) {
   if (val === null || val === undefined) return '';
-  if (typeof val === 'string' &amp;&amp; /^[=+@]/.test(val)) return "'" + val;
+  if (typeof val === 'string' &amp;&amp; /^[=+@\t\r]/.test(val)) return "'" + val;
   return val;
 }
 
@@ -689,6 +701,23 @@ function createJsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function styleHeaderRow(sheet, colCount) {
+  if (!sheet || colCount &lt; 1) return;
+  sheet.getRange(1, 1, 1, colCount)
+    .setBackground('#064E3B')
+    .setFontColor('#FFFFFF')
+    .setFontWeight('bold');
+  sheet.setFrozenRows(1);
+}
+
+function getIndikatorSheet(ss) {
+  const named = ss.getSheetByName(SHEET_INDIKATOR);
+  if (named) return named;
+  const fallback = ss.getSheets().find((s) =&gt; s.getName() !== SHEET_MASTER_KATEGORI);
+  if (fallback) return fallback;
+  return ss.insertSheet(SHEET_INDIKATOR);
 }
 
 function sanitizeCategories(arr) {
@@ -708,7 +737,7 @@ function sanitizeCategories(arr) {
 }
 
 function readCategoriesSheet(ss) {
-  const catSheet = ss.getSheetByName('MasterKategori');
+  const catSheet = ss.getSheetByName(SHEET_MASTER_KATEGORI);
   if (!catSheet) return [];
   const rows = catSheet.getDataRange().getValues();
   if (rows.length &lt;= 1) return [];
@@ -717,31 +746,73 @@ function readCategoriesSheet(ss) {
 
 function writeCategoriesSheet(ss, categories) {
   const clean = sanitizeCategories(categories);
-  const catSheet = ss.getSheetByName('MasterKategori') || ss.insertSheet('MasterKategori');
+  const catSheet = ss.getSheetByName(SHEET_MASTER_KATEGORI) || ss.insertSheet(SHEET_MASTER_KATEGORI);
   const rows = [['kategori']];
   clean.forEach((name) =&gt; rows.push([safeSheetCell(name)]));
   catSheet.clearContents();
   catSheet.getRange(1, 1, rows.length, 1).setValues(rows);
+  styleHeaderRow(catSheet, 1);
+  catSheet.setColumnWidth(1, 260);
   return clean;
+}
+
+function setupAwalLadaBasel() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const indSheet = getIndikatorSheet(ss);
+  if (indSheet.getLastRow() === 0) {
+    indSheet.getRange(1, 1, 1, INDIKATOR_HEADERS.length).setValues([INDIKATOR_HEADERS]);
+    styleHeaderRow(indSheet, INDIKATOR_HEADERS.length);
+  }
+  const existingCats = readCategoriesSheet(ss);
+  if (existingCats.length === 0) {
+    writeCategoriesSheet(ss, DEFAULT_CATEGORIES);
+  }
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('ADMIN_USER') &amp;&amp; props.getProperty('ADMIN_PASS')) {
+    Logger.log('OK: ADMIN_USER dan ADMIN_PASS sudah diatur di Properti Skrip.');
+  } else {
+    Logger.log('PERINGATAN: Tambahkan ADMIN_USER dan ADMIN_PASS di Setelan Proyek &gt; Properti Skrip.');
+  }
 }
 
 function doGet(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+    const sheet = getIndikatorSheet(ss);
     const rows = sheet.getDataRange().getValues();
 
     let result = [];
     if (rows.length &gt; 1) {
       const headers = rows[0].map((h) =&gt; String(h || '').trim());
+      const idIdx = headers.indexOf('id');
+      const keyCol = idIdx !== -1 ? idIdx : 0;
+
       result = rows
         .slice(1)
-        .filter((r) =&gt; r[0] !== '' &amp;&amp; r[0] !== null &amp;&amp; r[0] !== undefined)
+        .filter((r) =&gt; r[keyCol] !== '' &amp;&amp; r[keyCol] !== null &amp;&amp; r[keyCol] !== undefined)
         .map((r, idx) =&gt; {
           const obj = {};
-          headers.forEach((h, i) =&gt; { if (h) obj[h] = r[i]; });
-          try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (err) { obj.data = []; }
+          headers.forEach((h, i) =&gt; {
+            if (h) obj[h] = r[i];
+          });
+
+          obj.id = String(obj.id !== undefined &amp;&amp; obj.id !== '' ? obj.id : ('ind-' + (idx + 1))).trim();
+          obj.kategori = String(obj.kategori || '').trim().replace(/\s+/g, ' ');
+          if (obj.updatedAt instanceof Date) {
+            obj.updatedAt = obj.updatedAt.toISOString();
+          } else if (obj.updatedAt !== undefined &amp;&amp; obj.updatedAt !== null) {
+            obj.updatedAt = String(obj.updatedAt).trim();
+          }
+
+          try {
+            obj.data = typeof obj.dataJson === 'string'
+              ? JSON.parse(obj.dataJson || '[]')
+              : (Array.isArray(obj.dataJson) ? obj.dataJson : []);
+          } catch (err) {
+            obj.data = [];
+          }
           delete obj.dataJson;
+
           const u = parseInt(obj.urutan, 10);
           obj.urutan = isNaN(u) ? idx + 1 : u;
           return obj;
@@ -750,11 +821,15 @@ function doGet(e) {
     }
 
     if (e &amp;&amp; e.parameter &amp;&amp; String(e.parameter.meta) === '1') {
-      return createJsonResponse({ indicators: result, categories: readCategoriesSheet(ss) });
+      const categories = readCategoriesSheet(ss);
+      return createJsonResponse({ indicators: result, categories: categories });
     }
     return createJsonResponse(result);
   } catch (err) {
-    return createJsonResponse({ status: 'error', message: 'Gagal membaca data spreadsheet: ' + err.message });
+    return createJsonResponse({
+      status: 'error',
+      message: 'Gagal membaca data spreadsheet: ' + err.message
+    });
   }
 }
 
@@ -765,18 +840,23 @@ function doPost(e) {
     const props = PropertiesService.getScriptProperties();
     const cache = CacheService.getScriptCache();
 
-    // 1. Verifikasi Login Admin di Server + Rate Limit Anti Brute-Force
     if (payload.action === 'login') {
       const lockUntil = parseInt(cache.get('login_lock_until') || '0', 10);
       if (lockUntil &amp;&amp; Date.now() &lt; lockUntil) {
         const sisa = Math.ceil((lockUntil - Date.now()) / 1000);
-        return createJsonResponse({ status: 'locked', message: 'Login dikunci sementara (' + sisa + ' detik) karena terlalu banyak percobaan gagal.' });
+        return createJsonResponse({
+          status: 'locked',
+          message: 'Login dikunci sementara (' + sisa + ' detik) karena terlalu banyak percobaan gagal.'
+        });
       }
 
       const validUser = props.getProperty('ADMIN_USER');
       const validPass = props.getProperty('ADMIN_PASS');
       if (!validUser || !validPass) {
-        return createJsonResponse({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' });
+        return createJsonResponse({
+          status: 'error',
+          message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.'
+        });
       }
 
       const inputUser = typeof payload.username === 'string' ? payload.username : '';
@@ -786,31 +866,43 @@ function doPost(e) {
         cache.remove('login_fail_count');
         cache.remove('login_lock_until');
         const token = Utilities.getUuid();
-        cache.put('token_' + token, 'valid', 1800); // Berlaku 30 menit
+        cache.put('token_' + token, 'valid', 1800);
         return createJsonResponse({ status: 'ok', token: token });
       }
 
       const fails = parseInt(cache.get('login_fail_count') || '0', 10) + 1;
       if (fails &gt;= 5) {
         cache.remove('login_fail_count');
-        cache.put('login_lock_until', String(Date.now() + 120000), 120); // Kunci 2 menit
-        return createJsonResponse({ status: 'locked', message: '5x gagal login. Akses dikunci sementara selama 2 menit.' });
+        cache.put('login_lock_until', String(Date.now() + 120000), 120);
+        return createJsonResponse({
+          status: 'locked',
+          message: '5x gagal login. Akses dikunci sementara selama 2 menit.'
+        });
       }
+
       cache.put('login_fail_count', String(fails), 600);
-      return createJsonResponse({ status: 'error', message: 'Username atau password salah (sisa percobaan server: ' + (5 - fails) + ')' });
+      return createJsonResponse({
+        status: 'error',
+        message: 'Username atau password salah (sisa percobaan server: ' + (5 - fails) + ')'
+      });
     }
 
-    // 2. Validasi Token sebelum menulis ke Google Sheets
     if (!payload.token || cache.get('token_' + payload.token) !== 'valid') {
-      return createJsonResponse({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' });
+      return createJsonResponse({
+        status: 'unauthorized',
+        message: 'Sesi admin tidak valid atau kedaluwarsa'
+      });
     }
 
     cache.put('token_' + payload.token, 'valid', 1800);
 
-    // 2B. Simpan Master Kategori saja tanpa menyentuh tab Indikator
     if (payload.action === 'syncCategories') {
       if (!Array.isArray(payload.categories)) {
         return createJsonResponse({ status: 'error', message: 'Format daftar kategori tidak valid.' });
+      }
+      const cleanedCheck = sanitizeCategories(payload.categories);
+      if (cleanedCheck.length === 0) {
+        return createJsonResponse({ status: 'error', message: 'Minimal harus ada 1 kategori aktif.' });
       }
       const catLock = LockService.getScriptLock();
       if (!catLock.tryLock(10000)) {
@@ -818,7 +910,7 @@ function doPost(e) {
       }
       try {
         const ss = SpreadsheetApp.getActiveSpreadsheet();
-        const saved = writeCategoriesSheet(ss, payload.categories);
+        const saved = writeCategoriesSheet(ss, cleanedCheck);
         SpreadsheetApp.flush();
         return createJsonResponse({ status: 'success', categories: saved, count: saved.length });
       } finally {
@@ -826,7 +918,6 @@ function doPost(e) {
       }
     }
 
-    // 3. Validasi data &amp; kunci akses tulis (LockService) agar aman dari simpan bersamaan
     if (!Array.isArray(payload.data)) {
       return createJsonResponse({ status: 'error', message: 'Format data tidak valid.' });
     }
@@ -838,12 +929,11 @@ function doPost(e) {
 
     try {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+      const sheet = getIndikatorSheet(ss);
       const items = payload.data;
       const nowIso = new Date().toISOString();
-      const headers = ['id', 'urutan', 'nama', 'kategori', 'frekuensi', 'satuan', 'arahBaik', 'sumber', 'linkPublikasi', 'interpretasiStandar', 'interpretasi', 'updatedAt', 'dataJson'];
 
-      const rows = [headers];
+      const rows = [INDIKATOR_HEADERS];
       items.forEach((item, idx) =&gt; {
         const urutan = parseInt(item.urutan, 10);
         rows.push([
@@ -864,10 +954,16 @@ function doPost(e) {
       });
 
       sheet.clearContents();
-      sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
-      if (Array.isArray(payload.categories)) {
-        writeCategoriesSheet(ss, payload.categories);
+      sheet.getRange(1, 1, rows.length, INDIKATOR_HEADERS.length).setValues(rows);
+      styleHeaderRow(sheet, INDIKATOR_HEADERS.length);
+
+      const usedCats = items.map((item) =&gt; item.kategori);
+      const baseCats = Array.isArray(payload.categories) ? payload.categories : readCategoriesSheet(ss);
+      const mergedCats = sanitizeCategories(baseCats.concat(usedCats));
+      if (mergedCats.length &gt; 0) {
+        writeCategoriesSheet(ss, mergedCats);
       }
+
       SpreadsheetApp.flush();
       return createJsonResponse({ status: 'success', count: items.length, updatedAt: nowIso });
     } finally {
@@ -960,7 +1056,7 @@ function doPost(e) {
          ===================================================================== -->
     <script>
         // Tempelkan URL Web App Google Apps Script Anda di sini sebelum deploy ke GitHub / Vercel:
-        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymd7tb8iQqlrFh1vs2v8dB1guwfPf1xVegfDe3kwg3BE4OgmGyinPCjWFDRbQKy6r7/exec";
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLpXO_wa112H7Bk7FY3kxN1d3oHH0GbhC4pmelybVW7DniCYNTddG104Dyl4NCsLi-/exec";
 
         const STORAGE_KEY_DATA = "lada_basel_v1_data";
         const STORAGE_KEY_CATEGORIES = "lada_basel_v1_categories";
@@ -1250,17 +1346,13 @@ function doPost(e) {
                 if (skel) skel.classList.remove("hidden");
                 if (grid) grid.classList.add("hidden");
                 if (emptyState) emptyState.classList.add("hidden");
-                ["statTotal", "statBulanan", "statTriwulanan", "statTahunan"].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = "–";
-                });
             } else {
                 if (skel) skel.classList.add("hidden");
                 if (grid) grid.classList.remove("hidden");
             }
         }
 
-        function setDataSourceBanner(mode) {
+        function setDataSourceBanner(mode, customMessage = "") {
             const banner = document.getElementById("offlineNoticeBanner");
             const text = document.getElementById("offlineNoticeText");
             const icon = document.getElementById("offlineNoticeIcon");
@@ -1282,15 +1374,26 @@ function doPost(e) {
                     icon: "alert-triangle",
                     msg: "Google Sheets terhubung tetapi masih kosong. Menampilkan data awal lokal — masuk ke Mode Admin → Apps Script untuk mengirim data awal ke Sheets."
                 },
+                "server-error": {
+                    cls: "bg-rose-50 border-rose-200 text-rose-800",
+                    icon: "alert-octagon",
+                    msg: customMessage
+                        ? `Server Apps Script melaporkan error: ${customMessage}`
+                        : "Server Apps Script mengembalikan error saat membaca Google Sheets."
+                },
                 "offline-cache": {
                     cls: "bg-rose-50 border-rose-200 text-rose-800",
                     icon: "wifi-off",
-                    msg: "Gagal menyinkronkan ke Google Sheets. Menampilkan salinan cache lokal terakhir yang tersimpan di perangkat ini."
+                    msg: customMessage
+                        ? `Gagal menyinkronkan ke Google Sheets (${customMessage}). Menampilkan salinan cache lokal terakhir.`
+                        : "Gagal menyinkronkan ke Google Sheets. Menampilkan salinan cache lokal terakhir yang tersimpan di perangkat ini."
                 },
                 "sample-error": {
                     cls: "bg-rose-50 border-rose-200 text-rose-800",
                     icon: "wifi-off",
-                    msg: "Gagal menyinkronkan ke Google Sheets dan belum ada cache lokal. Menampilkan data contoh awal — jangan jadikan rujukan resmi sebelum koneksi pulih."
+                    msg: customMessage
+                        ? `Gagal menyinkronkan ke Google Sheets (${customMessage}). Menampilkan data contoh awal — pastikan akses Web App diset ke 'Siapa saja (Anyone)' dan URL berakhiran /exec.`
+                        : "Gagal menyinkronkan ke Google Sheets dan belum ada cache lokal. Menampilkan data contoh awal — jangan jadikan rujukan resmi sebelum koneksi pulih."
                 }
             };
             const cfg = configs[mode] || configs.local;
@@ -1340,14 +1443,17 @@ function doPost(e) {
         function normalizeIndicators(list) {
             const defaultMap = new Map(INITIAL_INDICATORS.map(i => [i.id, i]));
             const normalized = (Array.isArray(list) ? list : []).map((item, idx) => {
-                const def = defaultMap.get(item.id);
+                const normId = String(item.id !== undefined && item.id !== null && item.id !== "" ? item.id : ("ind-" + (idx + 1))).trim();
+                const def = defaultMap.get(normId);
                 const rawUrutan = parseInt(item.urutan, 10);
                 const freq = item.frekuensi || "Tahunan";
                 return {
                     ...item,
+                    id: normId,
+                    kategori: normalizeCategoryName(item.kategori) || (def ? def.kategori : (masterCategories[0] || "Ekonomi")),
                     frekuensi: freq,
                     urutan: !isNaN(rawUrutan) && rawUrutan > 0 ? rawUrutan : (def ? def.urutan : idx + 1),
-                    updatedAt: item.updatedAt || "",
+                    updatedAt: item.updatedAt ? String(item.updatedAt).trim() : "",
                     interpretasiStandar: item.interpretasiStandar || (def ? def.interpretasiStandar : ""),
                     linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id",
                     data: sortHistoryData(item.data || [], freq)
@@ -1362,30 +1468,44 @@ function doPost(e) {
             return /^https?:\/\//i.test(trimmed) ? trimmed : "";
         }
 
-        function slugifyFilename(text) {
-            return String(text || "indikator")
+        function isAppsScriptDevUrl(url) {
+            return /\/dev(\?.*)?$/i.test(String(url || "").trim());
+        }
+
+        function parseAppsScriptJson(rawText) {
+            const trimmed = String(rawText || "").trim();
+            if (!trimmed || trimmed.startsWith("<")) {
+                throw new Error("Respons server bukan JSON — pastikan akses Web App Apps Script diset ke 'Siapa saja (Anyone)' dan URL berakhiran /exec.");
+            }
+            try {
+                return JSON.parse(trimmed);
+            } catch {
+                throw new Error("Format respons server tidak valid (bukan JSON).");
+            }
+        }
+
+        function getAppsScriptUrl() {
+            const saved = (localStorage.getItem(STORAGE_KEY_URL) || "").trim();
+            if (saved) return saved;
+            return (DEFAULT_APPS_SCRIPT_URL || "").trim();
+        }
+
+        function slugifyFilename(name) {
+            return String(name || "indikator")
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-+|-+$/g, "")
                 .slice(0, 60) || "indikator";
         }
 
-        /* ===================================================================
-           MANAJEMEN DATA & SINKRONISASI APPS SCRIPT
-           =================================================================== */
-        function getAppsScriptUrl() {
-            const saved = localStorage.getItem(STORAGE_KEY_URL);
-            return (saved && saved.trim() !== "") ? saved.trim() : DEFAULT_APPS_SCRIPT_URL.trim();
-        }
-
         function normalizeCategoryName(name) {
             return String(name || "").trim().replace(/\s+/g, " ");
         }
 
-        function dedupeCategories(list) {
+        function dedupeCategories(arr) {
             const seen = new Set();
             const result = [];
-            (Array.isArray(list) ? list : []).forEach(raw => {
+            (Array.isArray(arr) ? arr : []).forEach(raw => {
                 const name = normalizeCategoryName(raw);
                 if (!name) return;
                 const key = name.toLowerCase();
@@ -1401,24 +1521,25 @@ function doPost(e) {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_CATEGORIES);
                 if (raw) {
-                    const parsed = dedupeCategories(JSON.parse(raw));
-                    if (parsed.length > 0) {
-                        masterCategories = parsed;
-                        return;
+                    const parsed = JSON.parse(raw);
+                    const clean = dedupeCategories(parsed);
+                    if (clean.length > 0) {
+                        masterCategories = clean;
+                        return true;
                     }
                 }
             } catch (e) {
-                console.error("Gagal memuat master kategori:", e);
+                console.error("Gagal memuat master kategori lokal:", e);
             }
             masterCategories = [...DEFAULT_CATEGORIES];
+            return false;
         }
 
         function saveLocalCategories() {
             try {
-                masterCategories = dedupeCategories(masterCategories);
-                localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(masterCategories));
+                localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(dedupeCategories(masterCategories)));
             } catch (e) {
-                console.error("Gagal menyimpan master kategori:", e);
+                console.error("Gagal menyimpan master kategori lokal:", e);
             }
         }
 
@@ -1476,10 +1597,24 @@ function doPost(e) {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
-                const metaUrl = url + (url.includes("?") ? "&" : "?") + "meta=1";
+                if (isAppsScriptDevUrl(url)) {
+                    throw new Error("URL menggunakan /dev. Ganti dengan URL Web App berakhiran /exec.");
+                }
+                const metaUrl = url + (url.includes("?") ? "&" : "?") + "meta=1&_t=" + Date.now();
                 const res = await fetch(metaUrl, { signal: controller.signal });
                 if (!res.ok) throw new Error("HTTP " + res.status);
-                const payload = await res.json();
+                const payload = parseAppsScriptJson(await res.text());
+
+                // Deteksi pesan error eksplisit dari server Code.gs agar tidak tersamar sebagai sheet kosong
+                if (payload && !Array.isArray(payload) && payload.status === "error") {
+                    const serverMsg = payload.message || "Gagal membaca data dari Google Sheets.";
+                    setDataSourceBanner("server-error", serverMsg);
+                    updateLastUpdatedDisplay();
+                    updateSyncBadge("error", "Error Server (Lokal)");
+                    if (!silent) showToast(serverMsg, "error");
+                    return;
+                }
+
                 // Kompatibel dengan Code.gs lama (mengembalikan array) maupun baru ({ indicators, categories })
                 const isMetaFormat = payload && !Array.isArray(payload) && Array.isArray(payload.indicators);
                 const data = isMetaFormat ? payload.indicators : payload;
@@ -1516,10 +1651,11 @@ function doPost(e) {
                 }
             } catch (err) {
                 console.error(err);
-                setDataSourceBanner(isUsingSampleData ? "sample-error" : "offline-cache");
+                const errMsg = err.name === "AbortError" ? "koneksi timeout (terlalu lama)" : (err.message || "");
+                setDataSourceBanner(isUsingSampleData ? "sample-error" : "offline-cache", errMsg);
                 updateLastUpdatedDisplay();
                 updateSyncBadge("error", "Gagal Sinkron (Lokal)");
-                if (!silent) showToast(err.name === "AbortError" ? "Koneksi ke Apps Script terlalu lama (timeout)." : "Gagal mengambil data dari Apps Script.", "error");
+                if (!silent) showToast(err.name === "AbortError" ? "Koneksi ke Apps Script terlalu lama (timeout)." : (err.message || "Gagal mengambil data dari Apps Script."), "error");
             } finally {
                 clearTimeout(timeoutId);
                 refreshIcon.classList.remove("animate-spin");
@@ -1548,22 +1684,7 @@ function doPost(e) {
                     })
                 });
                 if (!res.ok) throw new Error("HTTP " + res.status);
-                const result = await res.json();
-                if (result.status === "unauthorized") {
-                    logoutAdmin(true);
-                    updateSyncBadge("error", "Sesi Berakhir");
-                    showToast("Sesi admin kedaluwarsa. Silakan login ulang untuk menyimpan ke Sheets.", "error");
-                    return false;
-                }
-                if (result.status === "error") {
-                    updateSyncBadge("error", "Gagal Simpan Sheets");
-                    showToast(result.message || "Gagal menyimpan ke Google Sheets.", "error");
-                    return false;
-                }
-                if (result.updatedAt) setLastUpdatedTimestamp(result.updatedAt);
-                setDataSourceBanner("live");
-                updateSyncBadge("live", "Live Google Sheets");
-                showToast("Perubahan berhasil disimpan ke Google Sheets!", "success");
+                const result = parseAppsScriptJson(await res.text());
                 return true;
             } catch (err) {
                 console.error(err);
@@ -1597,7 +1718,7 @@ function doPost(e) {
                     })
                 });
                 if (!res.ok) throw new Error("HTTP " + res.status);
-                const result = await res.json();
+                const result = parseAppsScriptJson(await res.text());
                 if (result.status === "unauthorized") {
                     logoutAdmin(true);
                     updateSyncBadge("error", "Sesi Berakhir");
@@ -1605,18 +1726,17 @@ function doPost(e) {
                     return false;
                 }
                 if (result.status === "error") {
-                    // Fallback halus jika pengguna masih memasang Code.gs versi sebelum tab MasterKategori
-                    if (String(result.message || "").includes("Format data tidak valid")) {
-                        updateSyncBadge("live", "Live Google Sheets");
-                        showToast("Kategori tersimpan lokal. Perbarui Code.gs untuk sinkronisasi tab MasterKategori, atau akan ikut tersimpan saat dipakai indikator.", "info");
-                        return true;
-                    }
-                    updateSyncBadge("error", "Gagal Simpan Kategori");
-                    showToast(result.message || "Gagal menyimpan master kategori ke Google Sheets.", "error");
+                    setDataSourceBanner("server-error", result.message || "");
+                    updateSyncBadge("error", "Gagal Simpan Sheets");
+                    showToast(result.message || "Gagal menyimpan data ke Google Sheets.", "error");
                     return false;
                 }
+                if (result.updatedAt) {
+                    setLastUpdatedTimestamp(result.updatedAt);
+                }
+                setDataSourceBanner("live");
                 updateSyncBadge("live", "Live Google Sheets");
-                showToast("Master kategori tersinkron ke Google Sheets!", "success");
+                showToast("Perubahan berhasil disimpan ke Google Sheets!", "success");
                 return true;
             } catch (err) {
                 console.error(err);
@@ -2349,14 +2469,17 @@ function doPost(e) {
             if (url) {
                 submitBtn.disabled = true;
                 document.getElementById("loginSubmitText").textContent = "Memverifikasi...";
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
                 try {
                     const res = await fetch(url, {
                         method: "POST",
                         headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        signal: controller.signal,
                         body: JSON.stringify({ action: "login", username, password })
                     });
                     if (!res.ok) throw new Error("HTTP " + res.status);
-                    const result = await res.json();
+                    const result = parseAppsScriptJson(await res.text());
                     if (result.status === "ok" && result.token) {
                         setLockoutState({ attempts: 0, until: 0 });
                         saveAdminSession(result.token);
@@ -2370,8 +2493,13 @@ function doPost(e) {
                     }
                 } catch (err) {
                     console.error(err);
-                    showLoginError("Gagal menghubungi server Apps Script. Periksa koneksi atau versi deploy Code.gs.");
+                    showLoginError(
+                        err.name === "AbortError"
+                            ? "Verifikasi ke server Apps Script timeout. Coba lagi."
+                            : (err.message || "Gagal menghubungi server Apps Script. Periksa koneksi atau versi deploy Code.gs.")
+                    );
                 } finally {
+                    clearTimeout(timeoutId);
                     submitBtn.disabled = false;
                     document.getElementById("loginSubmitText").textContent = "Masuk Mode Admin";
                 }
@@ -2946,12 +3074,20 @@ function doPost(e) {
                 showToast("URL Web App harus diawali https:// atau http://", "error");
                 return;
             }
-            localStorage.setItem(STORAGE_KEY_URL, url);
+            if (url && isAppsScriptDevUrl(url)) {
+                showToast("Jangan gunakan URL /dev. Salin URL Web App yang berakhiran /exec.", "error");
+                return;
+            }
+            if (url) localStorage.setItem(STORAGE_KEY_URL, url);
+            else localStorage.removeItem(STORAGE_KEY_URL);
             closeModal("settingsModal");
-            if (url) {
+
+            const activeUrl = getAppsScriptUrl();
+            if (activeUrl) {
                 isInitialLoading = true;
                 showSkeleton(true);
-                await fetchFromAppsScript(url, false, true);
+                await fetchFromAppsScript(activeUrl, false, true);
+                if (!url) showToast("URL kustom dihapus, kembali menggunakan URL default.", "info");
             } else {
                 setDataSourceBanner("local");
                 updateSyncBadge("local", "Mode Lokal");
@@ -2969,15 +3105,44 @@ function doPost(e) {
                 showToast("Format URL tidak valid. Pastikan diawali https://", "error");
                 return;
             }
+            if (isAppsScriptDevUrl(url)) {
+                showToast("URL menggunakan /dev. Gunakan URL Web App berakhiran /exec.", "error");
+                return;
+            }
             showToast("Menguji koneksi ke Google Sheets...", "info");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
-                const res = await fetch(url);
+                const metaUrl = url + (url.includes("?") ? "&" : "?") + "meta=1&_t=" + Date.now();
+                const res = await fetch(metaUrl, { signal: controller.signal });
                 if (!res.ok) throw new Error("HTTP " + res.status);
-                const data = await res.json();
-                showToast(`Koneksi berhasil! Ditemukan ${Array.isArray(data) ? data.length : 0} indikator di Sheets.`, "success");
+                const payload = parseAppsScriptJson(await res.text());
+                if (payload && !Array.isArray(payload) && payload.status === "error") {
+                    showToast("Error server: " + (payload.message || "Gagal membaca spreadsheet."), "error");
+                    return;
+                }
+                const indCount = Array.isArray(payload)
+                    ? payload.length
+                    : (Array.isArray(payload.indicators) ? payload.indicators.length : 0);
+                const catCount = !Array.isArray(payload) && Array.isArray(payload.categories)
+                    ? payload.categories.length
+                    : null;
+                showToast(
+                    catCount !== null
+                        ? `Koneksi berhasil! Ditemukan ${indCount} indikator & ${catCount} kategori di Sheets.`
+                        : `Koneksi berhasil! Ditemukan ${indCount} indikator di Sheets.`,
+                    "success"
+                );
             } catch (err) {
                 console.error(err);
-                showToast("Koneksi gagal. Pastikan URL benar & akses Web App diset ke 'Anyone'.", "error");
+                showToast(
+                    err.name === "AbortError"
+                        ? "Tes koneksi timeout. Coba lagi."
+                        : (err.message || "Koneksi gagal. Pastikan URL benar & akses Web App diset ke 'Anyone'."),
+                    "error"
+                );
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
