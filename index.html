@@ -140,20 +140,11 @@
             </div>
 
             <!-- Konten Hero & Ringkasan Jumlah Indikator per Frekuensi -->
-            <div class="pt-6 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div class="pt-6 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div class="lg:col-span-7">
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
                         LADA BASEL — <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-lime-200 to-amber-200">Layanan Data Strategis Kabupaten Bangka Selatan</span>
                     </h2>
-                    <p class="mt-3 text-sm text-emerald-100/80 max-w-2xl leading-relaxed">
-                        Pemantauan indikator makro ekonomi, kemiskinan, ketenagakerjaan, dan kependudukan lintas periode <strong>Bulanan</strong>, <strong>Triwulanan</strong>, dan <strong>Tahunan</strong> lengkap dengan grafik interaktif dan interpretasi data.
-                    </p>
-                    <div class="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-100">
-                            <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-amber-300"></i>
-                            <span>Pembaruan terakhir: <strong id="heroLastUpdated" class="text-white">Menunggu sinkronisasi</strong></span>
-                        </span>
-                    </div>
                 </div>
 
                 <!-- 4 Kartu Ringkasan Jumlah Indikator -->
@@ -274,7 +265,7 @@
         </section>
 
         <!-- Bar Info Pembaruan & Akses Layanan Data Resmi -->
-        <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-600 bg-emerald-50/70 border border-emerald-200/70 rounded-xl px-4 py-2.5 no-print">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-600 bg-emerald-50/70 border border-emerald-200/70 rounded-xl px-4 py-2.5 no-print">
             <div class="flex items-center gap-2">
                 <i data-lucide="badge-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
                 <span>Data strategis bersumber dari <strong>BPS Kabupaten Bangka Selatan</strong> • Diperbarui: <strong id="barLastUpdated" class="text-emerald-900">-</strong></span>
@@ -286,6 +277,24 @@
                 </a>
             </div>
         </div>
+
+        <!-- Banner Peringatan Sumber Data (Mode Lokal / Cache Offline / Sheet Kosong) -->
+        <div id="offlineNoticeBanner" class="hidden mb-5 flex items-start sm:items-center gap-2.5 text-xs font-medium rounded-xl px-4 py-2.5 border no-print">
+            <i data-lucide="alert-triangle" id="offlineNoticeIcon" class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span id="offlineNoticeText"></span>
+        </div>
+
+        <!-- Loading Skeleton (Tampil saat sinkronisasi awal ke Google Sheets) -->
+        <section id="cardsSkeleton" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 no-print" aria-label="Memuat data indikator">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="hidden md:block bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="hidden md:block bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="hidden lg:block bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+            <div class="hidden lg:block bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse space-y-3"><div class="flex justify-between"><div class="h-4 w-16 bg-slate-200 rounded"></div><div class="h-4 w-14 bg-slate-200 rounded-full"></div></div><div class="h-5 w-4/5 bg-slate-200 rounded"></div><div class="h-8 w-1/2 bg-slate-200 rounded"></div><div class="flex justify-between items-center"><div class="h-5 w-14 bg-slate-200 rounded-full"></div><div class="h-7 w-24 bg-slate-200 rounded"></div></div><div class="h-3 w-full bg-slate-100 rounded"></div><div class="h-3 w-3/4 bg-slate-100 rounded"></div></div>
+        </section>
 
         <!-- Grid Kartu Indikator -->
         <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -341,6 +350,7 @@
                         <span id="detailCategoryBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Kategori</span>
                         <span id="detailFreqBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">Frekuensi</span>
                         <span id="detailPeriodBadge" class="text-xs font-semibold text-slate-500">Periode</span>
+                        <span id="detailUpdatedBadge" class="hidden text-[11px] font-medium text-slate-400"></span>
                     </div>
                     <h3 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Nama Indikator</h3>
                 </div>
@@ -386,7 +396,7 @@
                                 <i data-lucide="image-down" class="w-3.5 h-3.5 text-emerald-700"></i>
                                 <span>PNG</span>
                             </button>
-                            <button onclick="downloadDataCSV()" title="Unduh Tabel Data sebagai File CSV/Excel" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-bps-blue border border-slate-200 hover:border-bps-blue/30 transition-colors cursor-pointer">
+                            <button onclick="downloadDataCSV()" title="Unduh Tabel Data sebagai File CSV (Format Excel Indonesia)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-bps-blue border border-slate-200 hover:border-bps-blue/30 transition-colors cursor-pointer">
                                 <i data-lucide="download" class="w-3.5 h-3.5 text-bps-blue"></i>
                                 <span>CSV</span>
                             </button>
@@ -519,15 +529,21 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Arah Tren Baik</label>
                         <select id="formArahBaik" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
-                            <option value="up">Naik Lebih Baik (Hijau saat naik)</option>
-                            <option value="down">Turun Lebih Baik (Hijau saat turun)</option>
-                            <option value="neutral">Netral / Terkendali</option>
+                            <option value="up">Naik Lebih Baik (contoh: Pertumbuhan, TPAK, IPM)</option>
+                            <option value="down">Turun Lebih Baik (contoh: Kemiskinan, TPT, Gini)</option>
+                            <option value="neutral">Netral / Terkendali (contoh: Inflasi, Penduduk)</option>
                         </select>
                     </div>
 
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Sumber Data</label>
-                        <input type="text" id="formSumber" placeholder="Contoh: BPS Kabupaten Bangka Selatan" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                    <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Sumber Data</label>
+                            <input type="text" id="formSumber" placeholder="Contoh: BPS Kabupaten Bangka Selatan" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Urutan Tampil</label>
+                            <input type="number" id="formUrutan" min="1" step="1" placeholder="1" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                        </div>
                     </div>
 
                     <div class="sm:col-span-2">
@@ -554,7 +570,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h4 class="text-xs font-extrabold text-slate-800">Data Historis (<span id="freqHintLabel">Tahunan</span>)</h4>
-                            <p class="text-[11px] text-slate-500">Urutkan dari periode paling lama ke paling baru.</p>
+                            <p class="text-[11px] text-slate-500">Otomatis diurutkan kronologis dari periode terlama ke terbaru saat disimpan.</p>
                         </div>
                         <button type="button" onclick="addNextPeriodRow()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-colors cursor-pointer">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -637,12 +653,18 @@
                         </button>
                     </div>
                     <ol class="text-[11px] text-slate-600 list-decimal list-inside space-y-1">
-                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong>.</li>
-                        <li>Klik <strong>Ekstensi &rarr; Apps Script</strong>, lalu tempel kode di bawah ini.</li>
+                        <li>Buat Google Sheet baru, beri nama sheet <strong>Indikator</strong> (header termasuk <code class="bg-slate-200 px-1 rounded">urutan</code> &amp; <code class="bg-slate-200 px-1 rounded">updatedAt</code> dibuat otomatis saat sinkronisasi).</li>
+                        <li>Klik <strong>Ekstensi &rarr; Apps Script</strong>, lalu tempel kode di bawah ini (sudah dilengkapi <code class="bg-slate-200 px-1 rounded">LockService</code>, batch <code class="bg-slate-200 px-1 rounded">setValues()</code>, dan <em>rate-limit</em> login server).</li>
                         <li><strong>Wajib:</strong> Buka <strong>Setelan Proyek &rarr; Properti Skrip</strong> lalu tambahkan <code class="bg-slate-200 px-1 rounded">ADMIN_USER</code> dan <code class="bg-slate-200 px-1 rounded">ADMIN_PASS</code> (tanpa password hardcoded di kode).</li>
                         <li>Klik <strong>Deploy &rarr; New Deployment &rarr; Web App</strong>, set <em>Who has access</em> ke <strong>Anyone</strong>, lalu salin URL-nya ke kolom di atas.</li>
                     </ol>
-                    <pre id="appsScriptTemplate" class="text-[10px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto leading-relaxed">function doGet() {
+                    <pre id="appsScriptTemplate" class="text-[10px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto leading-relaxed">function safeSheetCell(val) {
+  if (val === null || val === undefined) return '';
+  if (typeof val === 'string' &amp;&amp; /^[=+@]/.test(val)) return "'" + val;
+  return val;
+}
+
+function doGet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
   const rows = sheet.getDataRange().getValues();
@@ -650,62 +672,115 @@
     return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
   }
   const headers = rows[0];
-  const result = rows.slice(1).map(r =&gt; {
-    let obj = {};
-    headers.forEach((h, i) =&gt; obj[h] = r[i]);
-    try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (e) { obj.data = []; }
-    delete obj.dataJson;
-    return obj;
-  });
+  const result = rows.slice(1)
+    .filter((r) =&gt; r[0] !== '' &amp;&amp; r[0] !== null &amp;&amp; r[0] !== undefined)
+    .map((r, idx) =&gt; {
+      const obj = {};
+      headers.forEach((h, i) =&gt; obj[h] = r[i]);
+      try { obj.data = JSON.parse(obj.dataJson || '[]'); } catch (e) { obj.data = []; }
+      delete obj.dataJson;
+      const u = parseInt(obj.urutan, 10);
+      obj.urutan = isNaN(u) ? idx + 1 : u;
+      return obj;
+    })
+    .sort((a, b) =&gt; a.urutan - b.urutan);
   return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
-  const payload = JSON.parse(e.postData.contents || '{}');
-  const props = PropertiesService.getScriptProperties();
-  const cache = CacheService.getScriptCache();
+  const jsonOut = (obj) =&gt; ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+  try {
+    const payload = JSON.parse((e &amp;&amp; e.postData &amp;&amp; e.postData.contents) || '{}');
+    const props = PropertiesService.getScriptProperties();
+    const cache = CacheService.getScriptCache();
 
-  // 1. Verifikasi Login Admin di Server (Wajib set ADMIN_USER &amp; ADMIN_PASS di Properti Skrip)
-  if (payload.action === 'login') {
-    const validUser = props.getProperty('ADMIN_USER');
-    const validPass = props.getProperty('ADMIN_PASS');
-    if (!validUser || !validPass) {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' }))
-        .setMimeType(ContentService.MimeType.JSON);
+    // 1. Verifikasi Login Admin di Server + Rate Limit Anti Brute-Force
+    if (payload.action === 'login') {
+      const lockUntil = parseInt(cache.get('login_lock_until') || '0', 10);
+      if (lockUntil &amp;&amp; Date.now() &lt; lockUntil) {
+        const sisa = Math.ceil((lockUntil - Date.now()) / 1000);
+        return jsonOut({ status: 'locked', message: 'Login dikunci sementara (' + sisa + ' detik) karena terlalu banyak percobaan gagal.' });
+      }
+
+      const validUser = props.getProperty('ADMIN_USER');
+      const validPass = props.getProperty('ADMIN_PASS');
+      if (!validUser || !validPass) {
+        return jsonOut({ status: 'error', message: 'ADMIN_USER dan ADMIN_PASS belum diatur di Properti Skrip Apps Script.' });
+      }
+
+      if (payload.username === validUser &amp;&amp; payload.password === validPass) {
+        cache.remove('login_fail_count');
+        cache.remove('login_lock_until');
+        const token = Utilities.getUuid();
+        cache.put('token_' + token, 'valid', 1800); // Berlaku 30 menit
+        return jsonOut({ status: 'ok', token: token });
+      }
+
+      const fails = parseInt(cache.get('login_fail_count') || '0', 10) + 1;
+      if (fails &gt;= 5) {
+        cache.remove('login_fail_count');
+        cache.put('login_lock_until', String(Date.now() + 120000), 120); // Kunci 2 menit
+        return jsonOut({ status: 'locked', message: '5x gagal login. Akses dikunci sementara selama 2 menit.' });
+      }
+      cache.put('login_fail_count', String(fails), 600);
+      return jsonOut({ status: 'error', message: 'Username atau password salah (sisa percobaan server: ' + (5 - fails) + ')' });
     }
-    if (payload.username === validUser &amp;&amp; payload.password === validPass) {
-      const token = Utilities.getUuid();
-      cache.put('token_' + token, 'valid', 1800); // Berlaku 30 menit
-      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', token: token }))
-        .setMimeType(ContentService.MimeType.JSON);
+
+    // 2. Validasi Token sebelum menulis ke Google Sheets
+    if (!payload.token || cache.get('token_' + payload.token) !== 'valid') {
+      return jsonOut({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' });
     }
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Username atau password salah' }))
-      .setMimeType(ContentService.MimeType.JSON);
+
+    // Perpanjang masa aktif token 30 menit
+    cache.put('token_' + payload.token, 'valid', 1800);
+
+    // 3. Validasi data &amp; kunci akses tulis (LockService) agar aman dari simpan bersamaan
+    if (!Array.isArray(payload.data)) {
+      return jsonOut({ status: 'error', message: 'Format data tidak valid.' });
+    }
+
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(10000)) {
+      return jsonOut({ status: 'error', message: 'Server sedang sibuk memproses penyimpanan lain. Coba beberapa detik lagi.' });
+    }
+
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
+      const items = payload.data;
+      const nowIso = new Date().toISOString();
+      const headers = ['id', 'urutan', 'nama', 'kategori', 'frekuensi', 'satuan', 'arahBaik', 'sumber', 'linkPublikasi', 'interpretasiStandar', 'interpretasi', 'updatedAt', 'dataJson'];
+
+      const rows = [headers];
+      items.forEach((item, idx) =&gt; {
+        const urutan = parseInt(item.urutan, 10);
+        rows.push([
+          safeSheetCell(item.id || ('ind-' + (idx + 1))),
+          isNaN(urutan) ? idx + 1 : urutan,
+          safeSheetCell(item.nama || ''),
+          safeSheetCell(item.kategori || ''),
+          safeSheetCell(item.frekuensi || 'Tahunan'),
+          safeSheetCell(item.satuan || ''),
+          safeSheetCell(item.arahBaik || 'neutral'),
+          safeSheetCell(item.sumber || ''),
+          safeSheetCell(item.linkPublikasi || ''),
+          safeSheetCell(item.interpretasiStandar || ''),
+          safeSheetCell(item.interpretasi || ''),
+          safeSheetCell(item.updatedAt || nowIso),
+          JSON.stringify(Array.isArray(item.data) ? item.data : [])
+        ]);
+      });
+
+      sheet.clearContents();
+      sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
+      SpreadsheetApp.flush();
+      return jsonOut({ status: 'success', count: items.length, updatedAt: nowIso });
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return jsonOut({ status: 'error', message: 'Kesalahan server: ' + err.message });
   }
-
-  // 2. Validasi Token sebelum menulis ke Google Sheets
-  if (!payload.token || cache.get('token_' + payload.token) !== 'valid') {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'unauthorized', message: 'Sesi admin tidak valid atau kedaluwarsa' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  // Perpanjang masa aktif token 30 menit
-  cache.put('token_' + payload.token, 'valid', 1800);
-
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('Indikator') || ss.getSheets()[0];
-  const items = payload.data || [];
-  const headers = ['id', 'nama', 'kategori', 'frekuensi', 'satuan', 'arahBaik', 'sumber', 'linkPublikasi', 'interpretasiStandar', 'interpretasi', 'dataJson'];
-  sheet.clear();
-  sheet.appendRow(headers);
-  items.forEach(item =&gt; {
-    sheet.appendRow([
-      item.id, item.nama, item.kategori, item.frekuensi, item.satuan,
-      item.arahBaik, item.sumber, item.linkPublikasi || '', item.interpretasiStandar || '', item.interpretasi, JSON.stringify(item.data || [])
-    ]);
-  });
-  return ContentService.createTextOutput(JSON.stringify({ status: 'success', count: items.length }))
-    .setMimeType(ContentService.MimeType.JSON);
 }</pre>
                 </div>
             </div>
@@ -734,7 +809,7 @@ function doPost(e) {
          ===================================================================== -->
     <script>
         // Tempelkan URL Web App Google Apps Script Anda di sini sebelum deploy ke GitHub / Vercel:
-        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVLMLg-OKx6RPyNw2OGpb5DT5mDN3SgI90st0rkamBXKdSlYvyo8WvjjUhwHZ-qQIM/exec";
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMvVWF9wQFNaHlU7OvxpkYFybfhqvbKw-FHP2b1ryxpNh9RnOoKQiKwXNKEhBbJCfn/exec";
 
         const STORAGE_KEY_DATA = "lada_basel_v1_data";
         const STORAGE_KEY_URL = "lada_basel_v1_url";
@@ -754,6 +829,7 @@ function doPost(e) {
         const INITIAL_INDICATORS = [
             {
                 id: "ind-inflasi",
+                urutan: 1,
                 nama: "Inflasi (y-on-y)",
                 kategori: "Ekonomi",
                 frekuensi: "Bulanan",
@@ -778,6 +854,7 @@ function doPost(e) {
             },
             {
                 id: "ind-ekonomi",
+                urutan: 2,
                 nama: "Pertumbuhan Ekonomi (y-on-y)",
                 kategori: "Ekonomi",
                 frekuensi: "Triwulanan",
@@ -798,6 +875,7 @@ function doPost(e) {
             },
             {
                 id: "ind-miskin",
+                urutan: 3,
                 nama: "Persentase Penduduk Miskin",
                 kategori: "Sosial",
                 frekuensi: "Tahunan",
@@ -817,6 +895,7 @@ function doPost(e) {
             },
             {
                 id: "ind-tpt",
+                urutan: 4,
                 nama: "Tingkat Pengangguran Terbuka (TPT)",
                 kategori: "Ketenagakerjaan",
                 frekuensi: "Tahunan",
@@ -836,6 +915,7 @@ function doPost(e) {
             },
             {
                 id: "ind-gini",
+                urutan: 5,
                 nama: "Gini Ratio",
                 kategori: "Sosial",
                 frekuensi: "Tahunan",
@@ -855,6 +935,7 @@ function doPost(e) {
             },
             {
                 id: "ind-tpak",
+                urutan: 6,
                 nama: "Tingkat Partisipasi Angkatan Kerja (TPAK)",
                 kategori: "Ketenagakerjaan",
                 frekuensi: "Tahunan",
@@ -874,6 +955,7 @@ function doPost(e) {
             },
             {
                 id: "ind-penduduk",
+                urutan: 7,
                 nama: "Jumlah Penduduk",
                 kategori: "Kependudukan",
                 frekuensi: "Tahunan",
@@ -893,6 +975,7 @@ function doPost(e) {
             },
             {
                 id: "ind-ipm",
+                urutan: 8,
                 nama: "Indeks Pembangunan Manusia (IPM)",
                 kategori: "Sosial",
                 frekuensi: "Tahunan",
@@ -923,6 +1006,8 @@ function doPost(e) {
         let currentDetailItem = null;
         let currentChartType = "line";
         let detailChartInstance = null;
+        let isUsingSampleData = false;
+        let isInitialLoading = false;
 
         /* ===================================================================
            INISIALISASI
@@ -930,40 +1015,189 @@ function doPost(e) {
         window.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("footerYear").textContent = new Date().getFullYear();
             restoreAdminSession();
-            loadLocalData();
-            updateLastUpdatedDisplay();
+            const hasSavedLocal = loadLocalData();
             updateFrequencyButtons();
             renderCategoryPills();
-            renderCards();
-            updateAdminUI();
             lucide.createIcons();
 
             const url = getAppsScriptUrl();
             if (url) {
-                await fetchFromAppsScript(url, true);
+                isInitialLoading = true;
+                showSkeleton(true);
+                updateAdminUI();
+                await fetchFromAppsScript(url, true, true);
             } else {
+                if (!hasSavedLocal) saveLocalData();
+                showSkeleton(false);
+                updateLastUpdatedDisplay();
+                setDataSourceBanner("local");
                 updateSyncBadge("local", "Mode Lokal");
+                updateAdminUI();
             }
         });
 
         /* ===================================================================
-           UTILITAS TANGGAL PEMBARUAN, VALIDASI URL & NAMA FILE
+           UTILITAS KEAMANAN HTML, TANGGAL ASLI, URUTAN & VALIDASI
            =================================================================== */
-        function setLastUpdatedNow() {
-            localStorage.setItem(STORAGE_KEY_UPDATED, new Date().toISOString());
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatIndoDate(isoStr, includeTime = false) {
+            if (!isoStr) return "Belum tercatat";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return "Belum tercatat";
+            const opts = { day: "numeric", month: "long", year: "numeric" };
+            if (includeTime) {
+                opts.hour = "2-digit";
+                opts.minute = "2-digit";
+            }
+            return d.toLocaleDateString("id-ID", opts);
+        }
+
+        function getLatestDataUpdatedAt(list) {
+            let latestMs = 0;
+            (list || []).forEach(item => {
+                if (!item.updatedAt) return;
+                const ms = Date.parse(item.updatedAt);
+                if (!isNaN(ms) && ms > latestMs) latestMs = ms;
+            });
+            if (latestMs > 0) return new Date(latestMs).toISOString();
+            return "";
+        }
+
+        function setLastUpdatedTimestamp(isoStr) {
+            if (isoStr) localStorage.setItem(STORAGE_KEY_UPDATED, isoStr);
+            else localStorage.removeItem(STORAGE_KEY_UPDATED);
             updateLastUpdatedDisplay();
         }
 
         function updateLastUpdatedDisplay() {
-            const raw = localStorage.getItem(STORAGE_KEY_UPDATED);
-            const dateObj = raw ? new Date(raw) : null;
-            const formatted = (dateObj && !isNaN(dateObj.getTime()))
-                ? dateObj.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
-                : new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" });
-            const heroEl = document.getElementById("heroLastUpdated");
+            const latestIso = getLatestDataUpdatedAt(indicators) || localStorage.getItem(STORAGE_KEY_UPDATED) || "";
+            const formatted = latestIso
+                ? formatIndoDate(latestIso)
+                : (isUsingSampleData ? "Data contoh (belum dirilis)" : "Belum tercatat di Sheets");
             const barEl = document.getElementById("barLastUpdated");
-            if (heroEl) heroEl.textContent = formatted;
             if (barEl) barEl.textContent = formatted;
+        }
+
+        function showSkeleton(show) {
+            const skel = document.getElementById("cardsSkeleton");
+            const grid = document.getElementById("cardsGrid");
+            const emptyState = document.getElementById("emptyState");
+            if (show) {
+                if (skel) skel.classList.remove("hidden");
+                if (grid) grid.classList.add("hidden");
+                if (emptyState) emptyState.classList.add("hidden");
+                ["statTotal", "statBulanan", "statTriwulanan", "statTahunan"].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = "–";
+                });
+            } else {
+                if (skel) skel.classList.add("hidden");
+                if (grid) grid.classList.remove("hidden");
+            }
+        }
+
+        function setDataSourceBanner(mode) {
+            const banner = document.getElementById("offlineNoticeBanner");
+            const text = document.getElementById("offlineNoticeText");
+            const icon = document.getElementById("offlineNoticeIcon");
+            if (!banner || !text || !icon) return;
+
+            if (mode === "live") {
+                banner.classList.add("hidden");
+                return;
+            }
+
+            const configs = {
+                local: {
+                    cls: "bg-amber-50 border-amber-200 text-amber-900",
+                    icon: "info",
+                    msg: "Mode Lokal aktif (belum terhubung ke Google Sheets). Data yang tampil tersimpan lokal di browser ini."
+                },
+                "empty-sheet": {
+                    cls: "bg-amber-50 border-amber-200 text-amber-900",
+                    icon: "alert-triangle",
+                    msg: "Google Sheets terhubung tetapi masih kosong. Menampilkan data awal lokal — masuk ke Mode Admin → Apps Script untuk mengirim data awal ke Sheets."
+                },
+                "offline-cache": {
+                    cls: "bg-rose-50 border-rose-200 text-rose-800",
+                    icon: "wifi-off",
+                    msg: "Gagal menyinkronkan ke Google Sheets. Menampilkan salinan cache lokal terakhir yang tersimpan di perangkat ini."
+                },
+                "sample-error": {
+                    cls: "bg-rose-50 border-rose-200 text-rose-800",
+                    icon: "wifi-off",
+                    msg: "Gagal menyinkronkan ke Google Sheets dan belum ada cache lokal. Menampilkan data contoh awal — jangan jadikan rujukan resmi sebelum koneksi pulih."
+                }
+            };
+            const cfg = configs[mode] || configs.local;
+            banner.className = `mb-5 flex items-start sm:items-center gap-2.5 text-xs font-medium rounded-xl px-4 py-2.5 border no-print ${cfg.cls}`;
+            icon.setAttribute("data-lucide", cfg.icon);
+            text.textContent = cfg.msg;
+            banner.classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function parsePeriodScore(periode, freq) {
+            const str = String(periode || "").trim();
+            if (freq === "Bulanan") {
+                const m = str.match(/^([A-Za-z]+)\s+(\d{4})$/);
+                if (m) {
+                    const mIdx = MONTHS.findIndex(x => x.toLowerCase() === m[1].toLowerCase());
+                    if (mIdx !== -1) return parseInt(m[2], 10) * 100 + (mIdx + 1);
+                }
+            } else if (freq === "Triwulanan") {
+                const q = str.match(/^(TW\s*[IVX]+)\s+(\d{4})$/i);
+                if (q) {
+                    const norm = q[1].toUpperCase().replace(/\s+/g, " ");
+                    const qIdx = QUARTERS.indexOf(norm);
+                    if (qIdx !== -1) return parseInt(q[2], 10) * 10 + (qIdx + 1);
+                }
+            }
+            const y = str.match(/(\d{4})/);
+            return y ? parseInt(y[1], 10) * 100 : 0;
+        }
+
+        function sortHistoryData(arr, freq) {
+            if (!Array.isArray(arr)) return [];
+            return [...arr].sort((a, b) => parsePeriodScore(a.periode, freq) - parsePeriodScore(b.periode, freq));
+        }
+
+        function sortIndicators(arr) {
+            return [...arr].sort((a, b) => {
+                const ua = parseInt(a.urutan, 10);
+                const ub = parseInt(b.urutan, 10);
+                const na = isNaN(ua) ? 999 : ua;
+                const nb = isNaN(ub) ? 999 : ub;
+                if (na !== nb) return na - nb;
+                return String(a.nama || "").localeCompare(String(b.nama || ""), "id");
+            });
+        }
+
+        function normalizeIndicators(list) {
+            const defaultMap = new Map(INITIAL_INDICATORS.map(i => [i.id, i]));
+            const normalized = (Array.isArray(list) ? list : []).map((item, idx) => {
+                const def = defaultMap.get(item.id);
+                const rawUrutan = parseInt(item.urutan, 10);
+                const freq = item.frekuensi || "Tahunan";
+                return {
+                    ...item,
+                    frekuensi: freq,
+                    urutan: !isNaN(rawUrutan) && rawUrutan > 0 ? rawUrutan : (def ? def.urutan : idx + 1),
+                    updatedAt: item.updatedAt || "",
+                    interpretasiStandar: item.interpretasiStandar || (def ? def.interpretasiStandar : ""),
+                    linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id",
+                    data: sortHistoryData(item.data || [], freq)
+                };
+            });
+            return sortIndicators(normalized);
         }
 
         function sanitizeHttpUrl(url) {
@@ -994,24 +1228,17 @@ function doPost(e) {
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        // Lengkapi interpretasiStandar & linkPublikasi otomatis jika data lama belum memilikinya
-                        const defaultMap = new Map(INITIAL_INDICATORS.map(i => [i.id, i.interpretasiStandar]));
-                        indicators = parsed.map(item => ({
-                            ...item,
-                            interpretasiStandar: item.interpretasiStandar || defaultMap.get(item.id) || "",
-                            linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
-                        }));
-                        return;
+                        indicators = normalizeIndicators(parsed);
+                        isUsingSampleData = false;
+                        return true;
                     }
                 }
             } catch (e) {
                 console.error("Gagal memuat localStorage:", e);
             }
-            indicators = JSON.parse(JSON.stringify(INITIAL_INDICATORS)).map(item => ({
-                ...item,
-                linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
-            }));
-            saveLocalData();
+            indicators = normalizeIndicators(JSON.parse(JSON.stringify(INITIAL_INDICATORS)));
+            isUsingSampleData = true;
+            return false;
         }
 
         function saveLocalData() {
@@ -1033,40 +1260,56 @@ function doPost(e) {
             else dot.className += "bg-amber-400";
         }
 
-        async function fetchFromAppsScript(url, silent = false) {
+        async function fetchFromAppsScript(url, silent = false, isFirstLoad = false) {
             const refreshIcon = document.getElementById("refreshIcon");
             refreshIcon.classList.add("animate-spin");
             updateSyncBadge("loading", "Menyinkronkan...");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
-                const res = await fetch(url);
+                const res = await fetch(url, { signal: controller.signal });
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
-                    indicators = data;
+                    indicators = normalizeIndicators(data);
+                    isUsingSampleData = false;
                     saveLocalData();
-                    setLastUpdatedNow();
-                    renderCards();
+                    setLastUpdatedTimestamp(getLatestDataUpdatedAt(indicators));
+                    setDataSourceBanner("live");
                     updateSyncBadge("live", "Live Google Sheets");
                     if (!silent) showToast("Data berhasil disinkronkan dari Google Sheets.", "success");
                 } else {
+                    setDataSourceBanner("empty-sheet");
+                    updateLastUpdatedDisplay();
                     updateSyncBadge("live", "Sheets Terhubung (Kosong)");
                     if (!silent) showToast("Sheet masih kosong, menampilkan data lokal.", "info");
                 }
             } catch (err) {
                 console.error(err);
+                setDataSourceBanner(isUsingSampleData ? "sample-error" : "offline-cache");
+                updateLastUpdatedDisplay();
                 updateSyncBadge("error", "Gagal Sinkron (Lokal)");
-                if (!silent) showToast("Gagal mengambil data dari Apps Script.", "error");
+                if (!silent) showToast(err.name === "AbortError" ? "Koneksi ke Apps Script terlalu lama (timeout)." : "Gagal mengambil data dari Apps Script.", "error");
             } finally {
+                clearTimeout(timeoutId);
                 refreshIcon.classList.remove("animate-spin");
+                if (isFirstLoad) {
+                    isInitialLoading = false;
+                    showSkeleton(false);
+                }
+                renderCards();
             }
         }
 
         async function pushToAppsScript(url) {
             updateSyncBadge("loading", "Menyimpan ke Sheets...");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
             try {
                 const res = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         action: "syncAll",
                         token: adminSessionToken || "",
@@ -1081,12 +1324,23 @@ function doPost(e) {
                     showToast("Sesi admin kedaluwarsa. Silakan login ulang untuk menyimpan ke Sheets.", "error");
                     return;
                 }
+                if (result.status === "error") {
+                    updateSyncBadge("error", "Gagal Simpan Sheets");
+                    showToast(result.message || "Gagal menyimpan data ke Google Sheets.", "error");
+                    return;
+                }
+                const latestIso = getLatestDataUpdatedAt(indicators) || result.updatedAt || "";
+                if (latestIso) setLastUpdatedTimestamp(latestIso);
+                setDataSourceBanner("live");
                 updateSyncBadge("live", "Live Google Sheets");
                 showToast("Perubahan berhasil disimpan ke Google Sheets!", "success");
             } catch (err) {
                 console.error(err);
+                setDataSourceBanner("offline-cache");
                 updateSyncBadge("error", "Simpan Lokal (Gagal Sync)");
-                showToast("Tersimpan lokal, namun gagal sinkron ke Google Sheets.", "error");
+                showToast(err.name === "AbortError" ? "Penyimpanan timeout. Data tersimpan lokal sementara." : "Tersimpan lokal, namun gagal sinkron ke Google Sheets.", "error");
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
@@ -1208,7 +1462,7 @@ function doPost(e) {
                 const cls = isActive
                     ? "bg-bps-blue text-white border-bps-blue shadow-sm"
                     : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200";
-                return `<button onclick="selectCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${cls}">${cat}</button>`;
+                return `<button data-cat="${escapeHtml(cat)}" onclick="selectCategory(this.dataset.cat)" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${cls}">${escapeHtml(cat)}</button>`;
             }).join("");
         }
 
@@ -1228,6 +1482,8 @@ function doPost(e) {
         }
 
         function renderCards() {
+            if (isInitialLoading) return;
+
             // Update Ringkasan Header
             document.getElementById("statTotal").textContent = indicators.length;
             document.getElementById("statBulanan").textContent = indicators.filter(i => i.frekuensi === "Bulanan").length;
@@ -1239,10 +1495,10 @@ function doPost(e) {
                 const matchCat = activeCategory === "Semua" || item.kategori === activeCategory;
                 const matchFreq = activeFrequency === "Semua" || item.frekuensi === activeFrequency;
                 const matchQuery = !query ||
-                    item.nama.toLowerCase().includes(query) ||
-                    item.kategori.toLowerCase().includes(query) ||
-                    item.frekuensi.toLowerCase().includes(query) ||
-                    (item.interpretasi && item.interpretasi.toLowerCase().includes(query));
+                    String(item.nama || "").toLowerCase().includes(query) ||
+                    String(item.kategori || "").toLowerCase().includes(query) ||
+                    String(item.frekuensi || "").toLowerCase().includes(query) ||
+                    (item.interpretasi && String(item.interpretasi).toLowerCase().includes(query));
                 return matchCat && matchFreq && matchQuery;
             });
 
@@ -1262,33 +1518,37 @@ function doPost(e) {
                 const freqCls = getFreqBadgeStyle(item.frekuensi);
                 const deltaStyle = getDeltaBadgeStyle(delta, item.arahBaik);
                 const sparkline = generateSparklineSVG(item.data, deltaStyle.color);
+                const orderTag = isAdminMode ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">#${escapeHtml(item.urutan || "-")}</span>` : "";
 
                 return `
-                    <article onclick="openDetailModal('${item.id}')" class="print-break-inside group bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-xl hover:shadow-bps-blue/5 hover:border-bps-blue/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer">
+                    <article data-id="${escapeHtml(item.id)}" onclick="openDetailModal(this.dataset.id)" class="print-break-inside group bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-xl hover:shadow-bps-blue/5 hover:border-bps-blue/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between cursor-pointer">
                         <div>
-                            <!-- Badge Kategori & Frekuensi -->
+                            <!-- Badge Kategori, Urutan (Admin) & Frekuensi -->
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate max-w-[130px]">
-                                    ${item.kategori}
-                                </span>
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    ${orderTag}
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate max-w-[120px]">
+                                        ${escapeHtml(item.kategori)}
+                                    </span>
+                                </div>
                                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${freqCls}">
-                                    ${item.frekuensi}
+                                    ${escapeHtml(item.frekuensi)}
                                 </span>
                             </div>
 
                             <!-- Nama Indikator -->
                             <h3 class="text-sm font-bold text-slate-800 group-hover:text-bps-blue transition-colors leading-snug min-h-[2.5rem]">
-                                ${item.nama}
+                                ${escapeHtml(item.nama)}
                             </h3>
 
                             <!-- Nilai Terbaru & Periode -->
                             <div class="mt-2 flex items-baseline justify-between gap-2">
                                 <div class="flex items-baseline gap-1.5">
-                                    <span class="text-3xl font-extrabold tracking-tight text-slate-900">${formatNumberID(latestVal, item.satuan)}</span>
-                                    <span class="text-xs font-bold text-slate-500">${item.satuan}</span>
+                                    <span class="text-3xl font-extrabold tracking-tight text-slate-900">${escapeHtml(formatNumberID(latestVal, item.satuan))}</span>
+                                    <span class="text-xs font-bold text-slate-500">${escapeHtml(item.satuan)}</span>
                                 </div>
                                 <span class="text-[11px] font-bold text-slate-500 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-100 shrink-0">
-                                    ${latestPeriod}
+                                    ${escapeHtml(latestPeriod)}
                                 </span>
                             </div>
 
@@ -1296,7 +1556,7 @@ function doPost(e) {
                             <div class="mt-3 flex items-center justify-between gap-3">
                                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${deltaStyle.cls}">
                                     <i data-lucide="${deltaStyle.icon}" class="w-3 h-3"></i>
-                                    ${deltaFormatted}
+                                    ${escapeHtml(deltaFormatted)}
                                 </span>
                                 <div class="w-24 shrink-0">
                                     ${sparkline}
@@ -1305,7 +1565,7 @@ function doPost(e) {
 
                             <!-- Cuplikan Interpretasi -->
                             <p class="mt-3.5 text-xs text-slate-500 leading-relaxed line-clamp-2">
-                                ${item.interpretasi}
+                                ${escapeHtml(item.interpretasi)}
                             </p>
                         </div>
 
@@ -1337,6 +1597,13 @@ function doPost(e) {
             freqBadge.textContent = item.frekuensi;
             freqBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getFreqBadgeStyle(item.frekuensi)}`;
             document.getElementById("detailPeriodBadge").textContent = "Periode Terbaru: " + latestPeriod;
+            const updatedBadge = document.getElementById("detailUpdatedBadge");
+            if (item.updatedAt) {
+                updatedBadge.textContent = "• Diperbarui: " + formatIndoDate(item.updatedAt);
+                updatedBadge.classList.remove("hidden");
+            } else {
+                updatedBadge.classList.add("hidden");
+            }
             document.getElementById("detailTitle").textContent = item.nama;
 
             document.getElementById("detailValue").textContent = formatNumberID(latestVal, item.satuan);
@@ -1367,7 +1634,7 @@ function doPost(e) {
             document.getElementById("detailTrendContainer").innerHTML = `
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${deltaStyle.cls}">
                     <i data-lucide="${deltaStyle.icon}" class="w-3.5 h-3.5"></i>
-                    ${deltaFormatted} ${item.satuan === "%" ? "poin" : item.satuan}
+                    ${escapeHtml(deltaFormatted)} ${escapeHtml(item.satuan === "%" ? "poin" : item.satuan)}
                 </span>
             `;
 
@@ -1400,9 +1667,9 @@ function doPost(e) {
                 }
                 return `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-2.5 px-4 font-semibold text-slate-800">${row.periode}</td>
-                        <td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatNumberID(row.nilai, item.satuan)} <span class="text-[11px] font-normal text-slate-400">${item.satuan}</span></td>
-                        <td class="py-2.5 px-4 text-right ${diffCls}">${diffText}</td>
+                        <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(row.periode)}</td>
+                        <td class="py-2.5 px-4 text-right font-bold text-slate-900">${escapeHtml(formatNumberID(row.nilai, item.satuan))} <span class="text-[11px] font-normal text-slate-400">${escapeHtml(item.satuan)}</span></td>
+                        <td class="py-2.5 px-4 text-right ${diffCls}">${escapeHtml(diffText)}</td>
                     </tr>
                 `;
             }).join("");
@@ -1518,6 +1785,7 @@ function doPost(e) {
                 `• Capaian: ${formatNumberID(latestVal, currentDetailItem.satuan)} ${currentDetailItem.satuan} (${deltaFormatted})\n` +
                 `• Interpretasi: ${currentDetailItem.interpretasi}\n` +
                 `• Sumber: ${currentDetailItem.sumber}` +
+                (currentDetailItem.updatedAt ? `\n• Diperbarui: ${formatIndoDate(currentDetailItem.updatedAt)}` : "") +
                 (safePubUrl ? `\n• Publikasi: ${safePubUrl}` : "");
             copyTextToClipboard(text, "Ringkasan indikator berhasil disalin!");
         }
@@ -1575,8 +1843,9 @@ function doPost(e) {
             ctx.fillRect(0, headerH + chartH + 4, width, footerH - 4);
             ctx.fillStyle = "#64748B";
             ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
+            const updatedPart = currentDetailItem.updatedAt ? `  •  Data diperbarui: ${formatIndoDate(currentDetailItem.updatedAt)}` : "";
             ctx.fillText(
-                `Sumber: ${currentDetailItem.sumber || "BPS Kabupaten Bangka Selatan"}  •  Diunduh: ${new Date().toLocaleDateString("id-ID")}`,
+                `Sumber: ${currentDetailItem.sumber || "BPS Kabupaten Bangka Selatan"}${updatedPart}  •  Diunduh: ${new Date().toLocaleDateString("id-ID")}`,
                 32,
                 headerH + chartH + 30
             );
@@ -1591,24 +1860,31 @@ function doPost(e) {
         function downloadDataCSV() {
             if (!currentDetailItem) return;
             const item = currentDetailItem;
+            const sep = ";";
             const escapeCSV = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+            // Format angka desimal memakai koma tanpa pemisah ribuan agar terbaca sebagai angka di Excel regional Indonesia
+            const formatCsvNumber = (val) => {
+                const num = parseFloat(val);
+                return isNaN(num) ? "" : String(num).replace(".", ",");
+            };
 
             const lines = [
-                ["Portal", "LADA BASEL - BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(","),
-                ["Indikator", item.nama].map(escapeCSV).join(","),
-                ["Kategori", item.kategori].map(escapeCSV).join(","),
-                ["Frekuensi", item.frekuensi].map(escapeCSV).join(","),
-                ["Satuan", item.satuan].map(escapeCSV).join(","),
-                ["Sumber", item.sumber || "BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(","),
+                ["Portal", "LADA BASEL - BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(sep),
+                ["Indikator", item.nama].map(escapeCSV).join(sep),
+                ["Kategori", item.kategori].map(escapeCSV).join(sep),
+                ["Frekuensi", item.frekuensi].map(escapeCSV).join(sep),
+                ["Satuan", item.satuan].map(escapeCSV).join(sep),
+                ["Sumber", item.sumber || "BPS Kabupaten Bangka Selatan"].map(escapeCSV).join(sep),
+                ["Diperbarui", item.updatedAt ? formatIndoDate(item.updatedAt) : "-"].map(escapeCSV).join(sep),
                 "",
-                ["Periode", "Nilai", "Satuan"].map(escapeCSV).join(",")
+                ["Periode", "Nilai", "Satuan"].map(escapeCSV).join(sep)
             ];
 
             (item.data || []).forEach(row => {
-                lines.push([row.periode, row.nilai, item.satuan].map(escapeCSV).join(","));
+                lines.push([escapeCSV(row.periode), formatCsvNumber(row.nilai), escapeCSV(item.satuan)].join(sep));
             });
 
-            // Tambahkan BOM UTF-8 agar terbaca rapi saat dibuka langsung di Microsoft Excel
+            // BOM UTF-8 + pemisah titik koma (;) agar kolom langsung rapi saat dibuka di Microsoft Excel Indonesia
             const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -1616,7 +1892,7 @@ function doPost(e) {
             link.download = `LADA-BASEL-${slugifyFilename(item.nama)}.csv`;
             link.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast("Data CSV berhasil diunduh!", "success");
+            showToast("Data CSV (format Excel Indonesia) berhasil diunduh!", "success");
         }
 
         /* ===================================================================
@@ -1783,6 +2059,8 @@ function doPost(e) {
                         closeModal("pinModal");
                         updateAdminUI();
                         showToast("Login terverifikasi server! Mode Admin aktif.", "success");
+                    } else if (result.status === "locked") {
+                        showLoginError(result.message || "Akses login dikunci sementara oleh server.");
                     } else {
                         registerFailedLogin(result.message || "Username atau password salah.");
                     }
@@ -1853,6 +2131,7 @@ function doPost(e) {
                 banner.classList.remove("flex");
             }
             lucide.createIcons();
+            if (!isInitialLoading) renderCards();
         }
 
         function openFormModal(editId = null) {
@@ -1871,6 +2150,7 @@ function doPost(e) {
                 document.getElementById("formSatuan").value = item.satuan;
                 document.getElementById("formArahBaik").value = item.arahBaik || "up";
                 document.getElementById("formSumber").value = item.sumber || "";
+                document.getElementById("formUrutan").value = item.urutan || "";
                 document.getElementById("formLinkPublikasi").value = item.linkPublikasi || "";
                 document.getElementById("formInterpretasiStandar").value = item.interpretasiStandar || "";
                 document.getElementById("formInterpretasi").value = item.interpretasi || "";
@@ -1880,6 +2160,7 @@ function doPost(e) {
             } else {
                 document.getElementById("formModalTitle").textContent = "Tambah Indikator Baru";
                 document.getElementById("formFrekuensi").value = "Tahunan";
+                document.getElementById("formUrutan").value = indicators.length + 1;
                 updatePeriodButtonLabel("Tahunan");
                 appendHistoryRow("Tahunan", "2024", "");
                 appendHistoryRow("Tahunan", "2025", "");
@@ -1928,7 +2209,7 @@ function doPost(e) {
                 const monthOpts = MONTHS.map(m => `<option value="${m}" ${m === selMonth ? "selected" : ""}>${m}</option>`).join("");
                 periodInputsHtml = `
                     <select class="hist-sub w-20 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">${monthOpts}</select>
-                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${selYear}" placeholder="Tahun">
+                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${escapeHtml(selYear)}" placeholder="Tahun">
                 `;
             } else if (freq === "Triwulanan") {
                 const match = periodeStr.match(/^(TW\s[I|V]+)\s(\d{4})$/);
@@ -1937,17 +2218,17 @@ function doPost(e) {
                 const qOpts = QUARTERS.map(q => `<option value="${q}" ${q === selQ ? "selected" : ""}>${q}</option>`).join("");
                 periodInputsHtml = `
                     <select class="hist-sub w-24 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">${qOpts}</select>
-                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${selYear}" placeholder="Tahun">
+                    <input type="number" class="hist-year w-20 px-2.5 py-2 text-xs border border-slate-200 rounded-xl bg-white" value="${escapeHtml(selYear)}" placeholder="Tahun">
                 `;
             } else {
                 periodInputsHtml = `
-                    <input type="number" class="hist-year w-28 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold" value="${periodeStr || "2026"}" placeholder="Tahun">
+                    <input type="number" class="hist-year w-28 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold" value="${escapeHtml(periodeStr || "2026")}" placeholder="Tahun">
                 `;
             }
 
             row.innerHTML = `
                 ${periodInputsHtml}
-                <input type="number" step="any" placeholder="Nilai (mis: 4.37)" value="${nilaiVal}" class="hist-val flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
+                <input type="number" step="any" placeholder="Nilai (mis: 4.37)" value="${escapeHtml(nilaiVal)}" class="hist-val flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-bps-blue/30">
                 <button type="button" onclick="this.parentElement.remove()" class="p-2 text-slate-400 hover:text-rose-500 rounded-lg cursor-pointer" title="Hapus baris">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -1997,6 +2278,8 @@ function doPost(e) {
             const freq = document.getElementById("formFrekuensi").value;
 
             const dataArr = [];
+            const seenPeriods = new Set();
+            let duplicatePeriod = null;
             document.querySelectorAll("#historyRowsContainer .history-row").forEach(row => {
                 const year = row.querySelector(".hist-year").value.trim();
                 const val = parseFloat(row.querySelector(".hist-val").value);
@@ -2007,8 +2290,18 @@ function doPost(e) {
                     const sub = row.querySelector(".hist-sub").value;
                     periode = `${sub} ${year}`;
                 }
+                if (seenPeriods.has(periode)) {
+                    duplicatePeriod = periode;
+                    return;
+                }
+                seenPeriods.add(periode);
                 dataArr.push({ periode, nilai: val });
             });
+
+            if (duplicatePeriod) {
+                showToast(`Periode "${duplicatePeriod}" tercatat lebih dari sekali. Hapus salah satu.`, "error");
+                return;
+            }
 
             if (dataArr.length === 0) {
                 showToast("Tambahkan minimal satu baris data historis yang valid.", "error");
@@ -2021,8 +2314,14 @@ function doPost(e) {
                 return;
             }
 
+            const rawUrutan = parseInt(document.getElementById("formUrutan").value, 10);
+            const existingItem = id ? indicators.find(i => i.id === id) : null;
+            const urutan = (!isNaN(rawUrutan) && rawUrutan > 0) ? rawUrutan : (existingItem ? existingItem.urutan : indicators.length + 1);
+            const nowIso = new Date().toISOString();
+
             const newObj = {
                 id: id || "ind-" + Date.now(),
+                urutan,
                 nama: document.getElementById("formNama").value.trim(),
                 kategori: document.getElementById("formKategori").value,
                 frekuensi: freq,
@@ -2032,18 +2331,21 @@ function doPost(e) {
                 linkPublikasi: sanitizeHttpUrl(rawLink),
                 interpretasiStandar: document.getElementById("formInterpretasiStandar").value.trim(),
                 interpretasi: document.getElementById("formInterpretasi").value.trim(),
-                data: dataArr
+                updatedAt: nowIso,
+                data: sortHistoryData(dataArr, freq)
             };
 
             if (id) {
                 const idx = indicators.findIndex(i => i.id === id);
                 if (idx !== -1) indicators[idx] = newObj;
             } else {
-                indicators.unshift(newObj);
+                indicators.push(newObj);
             }
 
+            indicators = sortIndicators(indicators);
+            isUsingSampleData = false;
             saveLocalData();
-            setLastUpdatedNow();
+            setLastUpdatedTimestamp(nowIso);
             renderCards();
             closeModal("formModal");
 
@@ -2059,7 +2361,7 @@ function doPost(e) {
                 async () => {
                     indicators = indicators.filter(i => i.id !== id);
                     saveLocalData();
-                    setLastUpdatedNow();
+                    setLastUpdatedTimestamp(new Date().toISOString());
                     renderCards();
                     closeModal("detailModal");
                     const url = getAppsScriptUrl();
@@ -2084,11 +2386,18 @@ function doPost(e) {
 
         async function saveAppsScriptSettings() {
             const url = document.getElementById("appsScriptUrlInput").value.trim();
+            if (url && !sanitizeHttpUrl(url)) {
+                showToast("URL Web App harus diawali https:// atau http://", "error");
+                return;
+            }
             localStorage.setItem(STORAGE_KEY_URL, url);
             closeModal("settingsModal");
             if (url) {
-                await fetchFromAppsScript(url, false);
+                isInitialLoading = true;
+                showSkeleton(true);
+                await fetchFromAppsScript(url, false, true);
             } else {
+                setDataSourceBanner("local");
                 updateSyncBadge("local", "Mode Lokal");
                 showToast("URL Apps Script dikosongkan. Kembali ke Mode Lokal.", "info");
             }
@@ -2098,6 +2407,10 @@ function doPost(e) {
             const url = document.getElementById("appsScriptUrlInput").value.trim();
             if (!url) {
                 showToast("Masukkan URL Web App Apps Script terlebih dahulu.", "error");
+                return;
+            }
+            if (!sanitizeHttpUrl(url)) {
+                showToast("Format URL tidak valid. Pastikan diawali https://", "error");
                 return;
             }
             showToast("Menguji koneksi ke Google Sheets...", "info");
@@ -2117,12 +2430,16 @@ function doPost(e) {
                 "Reset ke 8 Data Awal?",
                 "Data lokal akan dikembalikan ke 8 indikator strategis awal Kabupaten Bangka Selatan.",
                 async () => {
-                    indicators = JSON.parse(JSON.stringify(INITIAL_INDICATORS)).map(item => ({
+                    const nowIso = new Date().toISOString();
+                    indicators = normalizeIndicators(JSON.parse(JSON.stringify(INITIAL_INDICATORS)).map((item, idx) => ({
                         ...item,
+                        urutan: idx + 1,
+                        updatedAt: nowIso,
                         linkPublikasi: item.linkPublikasi !== undefined ? item.linkPublikasi : "https://bangkaselatankab.bps.go.id/id"
-                    }));
+                    })));
+                    isUsingSampleData = false;
                     saveLocalData();
-                    setLastUpdatedNow();
+                    setLastUpdatedTimestamp(nowIso);
                     renderCards();
                     closeModal("settingsModal");
                     const url = getAppsScriptUrl();
@@ -2182,7 +2499,7 @@ function doPost(e) {
             const styles = { success: "bg-emerald-600 text-white", error: "bg-rose-600 text-white", info: "bg-slate-900 text-white" };
             const icons = { success: "check-circle-2", error: "alert-circle", info: "info" };
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold animate-modal ${styles[type] || styles.info}`;
-            toast.innerHTML = `<i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            toast.innerHTML = `<i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             lucide.createIcons();
             setTimeout(() => {
@@ -2196,6 +2513,19 @@ function doPost(e) {
             document.getElementById(id).addEventListener("click", (e) => {
                 if (e.target.id === id) closeModal(id);
             });
+        });
+
+        // Tutup modal teratas dengan tombol Esc
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape") return;
+            const modalOrder = ["confirmModal", "settingsModal", "formModal", "pinModal", "detailModal"];
+            for (const id of modalOrder) {
+                const el = document.getElementById(id);
+                if (el && !el.classList.contains("hidden")) {
+                    closeModal(id);
+                    break;
+                }
+            }
         });
     </script>
 </body>
